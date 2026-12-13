@@ -1,0 +1,32 @@
+# Green Roamer
+
+> Green Roamer is a travel and hiking documentary site and YouTube channel that explores the landscapes, hidden gems, cultural heritage and pristine nature of Sri Lanka and Europe through cinematic video storytelling.
+
+Site: https://greenroamer.vercel.app
+Sitemap: https://greenroamer.vercel.app/sitemap.xml
+
+## Main pages
+
+- [Home](https://greenroamer.vercel.app/): Overview of the Green Roamer travel and adventure content.
+- [Explore](https://greenroamer.vercel.app/explore): Browse the travel videos and destinations.
+- [Videos](https://greenroamer.vercel.app/videos): Long-form travel and hiking videos (over 60 seconds).
+- [Shorts](https://greenroamer.vercel.app/shorts): Short-form vertical videos (60 seconds or less).
+- [Destinations](https://greenroamer.vercel.app/destinations): Destinations featured in the videos.
+- [About](https://greenroamer.vercel.app/about): The Green Roamer mission: documenting nature, culture and adventure beyond the beaten path.
+
+## Community and support
+
+- [Feedback](https://greenroamer.vercel.app/feedback): Send feedback about the site or content.
+- [Support](https://greenroamer.vercel.app/support): Support the channel and ask questions.
+- [Donate](https://greenroamer.vercel.app/donate): Support the content with a donation.
+- [Contact](https://greenroamer.vercel.app/contact): Contact the Green Roamer team.
+
+## Channels
+
+- [YouTube](https://www.youtube.com/@GreenRoamer): Main video channel.
+- [Facebook](https://www.facebook.com/profile.php?id=61557006305300): Facebook page.
+- [TikTok](https://www.tiktok.com/@greenroamer): TikTok account.
+
+## Optional
+
+- [Developer profile](https://greenroamer.vercel.app/developer): Profile of Sahan Sachintha, the developer who built this site.
