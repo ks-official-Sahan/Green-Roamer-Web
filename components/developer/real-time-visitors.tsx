@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -14,6 +14,21 @@ export function RealTimeVisitors() {
   const { visitorData, toggleConnection, updateVisitorCount } = useDeveloperStore()
   const { toast } = useToast()
   const [isSimulating, setIsSimulating] = useState(false)
+  const spikeTimer = useRef<ReturnType<typeof setInterval>>(undefined)
+  useEffect(() => () => clearInterval(spikeTimer.current), [])
+
+  useEffect(() => {
+    if (!visitorData?.isConnected) return
+
+    // Simulate real-time visitor count updates
+    const interval = setInterval(() => {
+      const change = Math.floor(Math.random() * 10) - 5 // -5 to +5
+      const newCount = Math.max(0, useDeveloperStore.getState().visitorData.count + change)
+      updateVisitorCount(newCount)
+    }, 5000)
+
+    return () => clearInterval(interval)
+  }, [visitorData?.isConnected, updateVisitorCount])
 
   // Safety check
   if (!visitorData) {
@@ -36,18 +51,6 @@ export function RealTimeVisitors() {
     )
   }
 
-  useEffect(() => {
-    if (!visitorData.isConnected) return
-
-    // Simulate real-time visitor count updates
-    const interval = setInterval(() => {
-      const change = Math.floor(Math.random() * 10) - 5 // -5 to +5
-      const newCount = Math.max(0, (visitorData?.count || 0) + change)
-      updateVisitorCount(newCount)
-    }, 5000)
-
-    return () => clearInterval(interval)
-  }, [visitorData?.isConnected, visitorData?.count, updateVisitorCount])
 
   const handleToggleConnection = () => {
     try {
@@ -71,13 +74,14 @@ export function RealTimeVisitors() {
 
     setIsSimulating(true)
     let count = 0
-    const spike = setInterval(() => {
-      const currentCount = visitorData?.count || 0
+    spikeTimer.current = setInterval(() => {
+      // Read the live count: the closure's visitorData is stale after the first tick.
+      const currentCount = useDeveloperStore.getState().visitorData.count
       updateVisitorCount(currentCount + Math.floor(Math.random() * 20) + 10)
       count++
 
       if (count >= 5) {
-        clearInterval(spike)
+        clearInterval(spikeTimer.current)
         setIsSimulating(false)
       }
     }, 1000)

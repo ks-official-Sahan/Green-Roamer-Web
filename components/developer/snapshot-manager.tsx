@@ -175,6 +175,7 @@ export function SnapshotManager() {
                           size="sm"
                           onClick={() => handleRevert(snapshot.id, snapshot.name)}
                           disabled={isReverting === snapshot.id}
+                          aria-label={`Revert to snapshot ${snapshot.name}`}
                           className="text-green-400 hover:text-green-300 hover:bg-green-400/10"
                         >
                           {isReverting === snapshot.id ? (

@@ -529,7 +529,7 @@ export function DeveloperPortal() {
 Allow: /
 Disallow: /admin/
 Disallow: /api/
-Sitemap: https://greenroamer.com/sitemap.xml`}
+Sitemap: https://greenroamer.vercel.app/sitemap.xml`}
                   />
                 </CardContent>
                 <CardFooter>

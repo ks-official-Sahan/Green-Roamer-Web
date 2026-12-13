@@ -13,7 +13,7 @@ import { useToast } from "@/components/ui/use-toast"
 import { Search, Save, Eye, Globe } from "lucide-react"
 
 export function SEOManager() {
-  const { seoData, updateSEOData } = useDeveloperStore()
+  const { seoData, updateSEO } = useDeveloperStore()
   const { toast } = useToast()
   const [activeTab, setActiveTab] = useState("/")
 
@@ -36,7 +36,7 @@ export function SEOManager() {
   }
 
   const handleInputChange = (path: string, field: string, value: string) => {
-    updateSEOData(path, { [field]: value })
+    updateSEO(path, { [field]: value })
   }
 
   const getCharacterCount = (text: string, max: number) => {
@@ -67,14 +67,14 @@ export function SEOManager() {
                 value={route.path}
                 className="text-xs data-[state=active]:bg-purple-500/20 data-[state=active]:text-purple-400"
               >
-                <span className="mr-1">{route.emoji}</span>
+                <span className="mr-1" aria-hidden>{route.emoji}</span>
                 <span className="hidden sm:inline">{route.label}</span>
               </TabsTrigger>
             ))}
           </TabsList>
 
           {routes.map((route) => {
-            const data = seoData[route.path] || { title: "", description: "", ogImage: "" }
+            const data = seoData.find((s) => s.route === route.path) || { title: "", description: "", ogImage: "" }
             const titleCount = getCharacterCount(data.title, 60)
             const descCount = getCharacterCount(data.description, 160)
 
@@ -83,7 +83,7 @@ export function SEOManager() {
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
                   {/* Page Header */}
                   <div className="flex items-center gap-3 p-4 rounded-lg bg-white/5 border border-white/10">
-                    <span className="text-2xl">{route.emoji}</span>
+                    <span className="text-2xl" aria-hidden>{route.emoji}</span>
                     <div>
                       <h3 className="font-semibold">{route.label}</h3>
                       <code className="text-sm text-muted-foreground">{route.path}</code>
@@ -146,7 +146,7 @@ export function SEOManager() {
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <Globe className="w-4 h-4 text-green-400" />
-                          <span className="text-sm text-green-400">greenroamer.com{route.path}</span>
+                          <span className="text-sm text-green-400">greenroamer.vercel.app{route.path}</span>
                         </div>
                         <h3 className="text-blue-400 text-lg font-medium hover:underline cursor-pointer">
                           {data.title || `${route.label} - Green Roamer`}

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -25,6 +25,10 @@ export function DeploymentTools() {
     version: "v2.1.4",
   })
 
+  const buildTimer = useRef<ReturnType<typeof setInterval>>(undefined)
+  // Stop the simulated build if the console unmounts mid-build.
+  useEffect(() => () => clearInterval(buildTimer.current), [])
+
   const handleTriggerBuild = () => {
     setDeployment((prev) => ({ ...prev, status: "building", progress: 0 }))
 
@@ -34,11 +38,12 @@ export function DeploymentTools() {
     })
 
     // Simulate build progress
-    const interval = setInterval(() => {
+    clearInterval(buildTimer.current)
+    buildTimer.current = setInterval(() => {
       setDeployment((prev) => {
         const newProgress = prev.progress + 10
         if (newProgress >= 100) {
-          clearInterval(interval)
+          clearInterval(buildTimer.current)
           return { ...prev, status: "success", progress: 100, lastDeploy: "Just now" }
         }
         return { ...prev, progress: newProgress }
@@ -110,7 +115,7 @@ export function DeploymentTools() {
 
           {deployment.status === "building" && (
             <div className="space-y-2">
-              <Progress value={deployment.progress} className="h-2" />
+              <Progress value={deployment.progress} className="h-2" aria-label="Build progress" />
               <p className="text-xs text-muted-foreground">Building... {deployment.progress}%</p>
             </div>
           )}

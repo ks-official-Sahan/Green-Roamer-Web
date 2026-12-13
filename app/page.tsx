@@ -833,6 +833,11 @@ export const Footer = () => {
 
         <div className="mt-8 pt-8 border-t border-border/50 text-center text-muted-foreground">
           <p>&copy; 2024 Green Roamer. All rights reserved.</p>
+          <p className="mt-2 text-xs">
+            <Link href="/developer" className="hover:text-foreground transition-colors">
+              Find the developer
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

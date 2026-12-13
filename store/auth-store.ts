@@ -13,6 +13,9 @@ interface User {
 interface AuthState {
   isAuthenticated: boolean
   user: User | null
+  // Flat copies of user fields; admin components read these directly.
+  username: string | null
+  userRole: UserRole | null
   login: (username: string, role: UserRole) => string // Returns redirect path
   logout: () => void
   canAccessAdmin: () => boolean
@@ -24,6 +27,8 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => ({
       isAuthenticated: false,
       user: null,
+      username: null,
+      userRole: null,
 
       login: (username: string, role: UserRole) => {
         const user: User = {
@@ -33,11 +38,11 @@ export const useAuthStore = create<AuthState>()(
           email: `${username}@greenroamer.com`,
         }
 
-        set({ isAuthenticated: true, user })
+        set({ isAuthenticated: true, user, username, userRole: role })
 
         // Return appropriate redirect path based on role
         if (role === "developer") {
-          return "/developer"
+          return "/admin/developer"
         } else if (role === "admin") {
           return "/admin"
         }
@@ -45,7 +50,7 @@ export const useAuthStore = create<AuthState>()(
       },
 
       logout: () => {
-        set({ isAuthenticated: false, user: null })
+        set({ isAuthenticated: false, user: null, username: null, userRole: null })
       },
 
       canAccessAdmin: () => {
@@ -60,6 +65,13 @@ export const useAuthStore = create<AuthState>()(
     }),
     {
       name: "auth-storage",
+      // Derive the flat fields from user, so sessions saved before they existed still work.
+      merge: (persisted: any, current) => ({
+        ...current,
+        ...persisted,
+        username: persisted?.user?.username ?? null,
+        userRole: persisted?.user?.role ?? null,
+      }),
     },
   ),
 )

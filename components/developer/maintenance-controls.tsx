@@ -108,7 +108,11 @@ export function MaintenanceControls() {
               <AlertTriangle className="w-4 h-4 text-orange-400" />
               <span className="font-medium">Global Maintenance</span>
             </div>
-            <Switch checked={maintenanceMode?.global || false} onCheckedChange={handleGlobalToggle} />
+            <Switch
+              checked={maintenanceMode?.global || false}
+              onCheckedChange={handleGlobalToggle}
+              aria-label="Global maintenance mode"
+            />
           </div>
           <p className="text-sm text-muted-foreground">Enable maintenance mode for the entire site</p>
         </div>
@@ -148,7 +152,7 @@ export function MaintenanceControls() {
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-lg">{page.emoji}</span>
+                  <span className="text-lg" aria-hidden>{page.emoji}</span>
                   <div className="flex items-center gap-2">
                     <span className="font-medium">{page.label}</span>
                     {isInMaintenance ? (
@@ -162,6 +166,7 @@ export function MaintenanceControls() {
                   checked={isInMaintenance}
                   onCheckedChange={(checked) => handlePageToggle(page.id, checked)}
                   disabled={isDisabled}
+                  aria-label={`Maintenance mode for ${page.label}`}
                 />
               </motion.div>
             )

@@ -33,7 +33,7 @@ export function PageVisibility() {
     { id: "feedback", label: "Feedback", emoji: "💬", path: "/feedback" },
   ]
 
-  const visibleCount = pages.filter((page) => pageVisibility[page.id] !== false).length
+  const visibleCount = pages.filter((page) => pageVisibility[page.path] !== false).length
   const hiddenCount = pages.length - visibleCount
 
   return (
@@ -58,7 +58,7 @@ export function PageVisibility() {
       <CardContent>
         <div className="space-y-3">
           {pages.map((page, index) => {
-            const isVisible = pageVisibility[page.id] !== false
+            const isVisible = pageVisibility[page.path] !== false
             return (
               <motion.div
                 key={page.id}
@@ -68,7 +68,7 @@ export function PageVisibility() {
                 className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <span className="text-lg">{page.emoji}</span>
+                  <span className="text-lg" aria-hidden>{page.emoji}</span>
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-medium">{page.label}</span>
@@ -77,8 +77,12 @@ export function PageVisibility() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  {isVisible ? <Eye className="w-4 h-4 text-green-400" /> : <EyeOff className="w-4 h-4 text-red-400" />}
-                  <Switch checked={isVisible} onCheckedChange={(checked) => handleToggle(page.id, !checked)} />
+                  {isVisible ? <Eye className="w-4 h-4 text-green-400" aria-hidden /> : <EyeOff className="w-4 h-4 text-red-400" aria-hidden />}
+                  <Switch
+                    checked={isVisible}
+                    onCheckedChange={(checked) => handleToggle(page.path, !checked)}
+                    aria-label={`Show ${page.label} in navigation`}
+                  />
                 </div>
               </motion.div>
             )

@@ -145,7 +145,7 @@ export function SystemLogs() {
           </div>
           <div className="flex items-center gap-2">
             <Select value={filter} onValueChange={setFilter}>
-              <SelectTrigger className="w-32 h-8">
+              <SelectTrigger className="w-32 h-8" aria-label="Filter logs by type">
                 <Filter className="w-3 h-3 mr-2" />
                 <SelectValue />
               </SelectTrigger>

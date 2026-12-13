@@ -101,7 +101,7 @@ export default function AdminPage() {
                 asChild
                 className="border-purple-500/30 text-purple-400 hover:bg-purple-500/10"
               >
-                <Link href="/developer" className="flex items-center gap-2">
+                <Link href="/admin/developer" className="flex items-center gap-2">
                   <Code2 className="w-4 h-4" />
                   Developer Portal
                   <ExternalLink className="w-3 h-3" />
@@ -119,8 +119,8 @@ export default function AdminPage() {
               <AlertTitle className="text-purple-400">Developer Access</AlertTitle>
               <AlertDescription className="text-purple-300">
                 You're accessing the admin panel with developer privileges. Your primary portal is at{" "}
-                <Link href="/developer" className="underline hover:text-purple-200">
-                  /developer
+                <Link href="/admin/developer" className="underline hover:text-purple-200">
+                  /admin/developer
                 </Link>
               </AlertDescription>
             </Alert>

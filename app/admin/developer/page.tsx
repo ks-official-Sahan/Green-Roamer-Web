@@ -7,6 +7,15 @@ import { useAuthStore } from "@/store/auth-store"
 import { DeveloperPortal } from "@/components/admin/developer-portal"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { ShieldAlert } from "lucide-react"
+import { RealTimeVisitors } from "@/components/developer/real-time-visitors"
+import { SnapshotManager } from "@/components/developer/snapshot-manager"
+import { SEOManager } from "@/components/developer/seo-manager"
+import { MaintenanceControls } from "@/components/developer/maintenance-controls"
+import { PageVisibility } from "@/components/developer/page-visibility"
+import { SystemLogs } from "@/components/developer/system-logs"
+import { EnvViewer } from "@/components/developer/env-viewer"
+import { APIControls } from "@/components/developer/api-controls"
+import { DeploymentTools } from "@/components/developer/deployment-tools"
 
 export default function DeveloperPage() {
   const { isAuthenticated, userRole } = useAuthStore()
@@ -56,6 +65,21 @@ export default function DeveloperPage() {
 
       <motion.div variants={item}>
         <DeveloperPortal />
+      </motion.div>
+
+      {/* Developer tools, moved here from the old /developer console */}
+      <motion.div variants={item} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <RealTimeVisitors />
+        <SnapshotManager />
+        <div className="lg:col-span-2">
+          <SEOManager />
+        </div>
+        <MaintenanceControls />
+        <PageVisibility />
+        <SystemLogs />
+        <EnvViewer />
+        <APIControls />
+        <DeploymentTools />
       </motion.div>
     </motion.div>
   )

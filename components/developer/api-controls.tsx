@@ -12,11 +12,11 @@ import { useToast } from "@/components/ui/use-toast"
 import { Database, Wifi, RefreshCw, Settings, Zap, Activity } from "lucide-react"
 
 export function APIControls() {
-  const { apiStatus, toggleAPI } = useDeveloperStore()
+  const { apiStatus, toggleService } = useDeveloperStore()
   const { toast } = useToast()
 
   const handleToggle = (service: "supabase" | "websocket") => {
-    toggleAPI(service)
+    toggleService(service)
     toast({
       title: `${service === "supabase" ? "Supabase" : "WebSocket"} ${apiStatus[service] ? "Disabled" : "Enabled"}`,
       description: `${service === "supabase" ? "Database" : "Real-time"} connection ${apiStatus[service] ? "disconnected" : "connected"}.`,

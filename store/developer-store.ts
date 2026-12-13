@@ -1,5 +1,5 @@
 import { create } from "zustand"
-import { persist } from "zustand/middleware"
+import { persist, createJSONStorage } from "zustand/middleware"
 
 export interface Snapshot {
   id: string
@@ -27,13 +27,6 @@ export interface LogEntry {
   type: "info" | "warn" | "error" | "success"
   message: string
   timestamp: Date
-}
-
-export interface EnvVariable {
-  key: string
-  value: string
-  isSecret: boolean
-  isVisible: boolean
 }
 
 export interface SEOData {
@@ -65,10 +58,6 @@ interface DeveloperStore {
   logs: LogEntry[]
   addLog: (type: LogEntry["type"], message: string) => void
   clearLogs: () => void
-
-  // Environment Variables
-  envVars: EnvVariable[]
-  toggleEnvVisibility: (key: string) => void
 
   // SEO Management
   seoData: SEOData[]
@@ -219,21 +208,6 @@ export const useDeveloperStore = create<DeveloperStore>()(
         set({ logs: [] })
       },
 
-      // Environment variables
-      envVars: [
-        { key: "NEXT_PUBLIC_API_URL", value: "https://api.greenroamer.com", isSecret: false, isVisible: true },
-        { key: "DATABASE_URL", value: "postgresql://...", isSecret: true, isVisible: false },
-        { key: "SUPABASE_URL", value: "https://project.supabase.co", isSecret: false, isVisible: true },
-        { key: "SUPABASE_ANON_KEY", value: "eyJ...", isSecret: true, isVisible: false },
-        { key: "STRIPE_SECRET_KEY", value: "sk_test_...", isSecret: true, isVisible: false },
-      ],
-
-      toggleEnvVisibility: (key: string) => {
-        set((state) => ({
-          envVars: state.envVars.map((env) => (env.key === key ? { ...env, isVisible: !env.isVisible } : env)),
-        }))
-      },
-
       // SEO data
       seoData: [
         {
@@ -258,7 +232,10 @@ export const useDeveloperStore = create<DeveloperStore>()(
 
       updateSEO: (route: string, data: Partial<SEOData>) => {
         set((state) => ({
-          seoData: state.seoData.map((seo) => (seo.route === route ? { ...seo, ...data } : seo)),
+          // Upsert: routes without seed data (e.g. /about) must keep their edits too.
+          seoData: state.seoData.some((seo) => seo.route === route)
+            ? state.seoData.map((seo) => (seo.route === route ? { ...seo, ...data } : seo))
+            : [...state.seoData, { route, title: "", description: "", ogImage: "", ...data }],
         }))
       },
 
@@ -388,23 +365,15 @@ export const useDeveloperStore = create<DeveloperStore>()(
     }),
     {
       name: "developer-store",
-      // Custom serialization to handle Date objects
-      serialize: (state) => {
-        return JSON.stringify(state, (key, value) => {
-          if (value instanceof Date) {
-            return { __type: "Date", value: value.toISOString() }
-          }
-          return value
-        })
-      },
-      deserialize: (str) => {
-        return JSON.parse(str, (key, value) => {
-          if (value && typeof value === "object" && value.__type === "Date") {
-            return new Date(value.value)
-          }
-          return value
-        })
-      },
+      // zustand 5 dropped serialize/deserialize; revive Dates through the JSON storage instead.
+      storage: createJSONStorage(() => localStorage, {
+        // Date.toJSON runs before the replacer, so read the raw value from the holder.
+        replacer(this: any, key: string, value: unknown) {
+          const raw = this[key]
+          return raw instanceof Date ? { __type: "Date", value: raw.toISOString() } : value
+        },
+        reviver: (_key, value: any) => (value?.__type === "Date" ? new Date(value.value) : value),
+      }),
     },
   ),
 )

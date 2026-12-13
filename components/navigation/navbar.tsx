@@ -33,7 +33,6 @@ const publicNavItems = [
 ]
 
 const communityNavItems = [
-  { name: "Developer Info", href: "/developer-info" },
   { name: "Feedback", href: "/feedback" },
   { name: "Support", href: "/support" },
   { name: "Contact", href: "/contact" },
@@ -94,7 +93,7 @@ export function Navbar() {
     const items = []
 
     if (user?.role === "developer") {
-      items.push({ name: "Developer", href: "/developer", role: "developer" as const })
+      items.push({ name: "Developer", href: "/admin/developer", role: "developer" as const })
     }
 
     if (user?.role === "admin" || user?.role === "developer") {

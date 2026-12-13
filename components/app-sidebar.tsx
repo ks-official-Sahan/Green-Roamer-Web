@@ -78,7 +78,7 @@ const secondaryItems = [
 const hiddenItems = [
   {
     title: "Developer",
-    url: "/developer",
+    url: "/admin/developer",
     icon: Code,
   },
   {
