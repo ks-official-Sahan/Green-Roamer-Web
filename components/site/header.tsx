@@ -26,18 +26,28 @@ export function SiteHeader() {
 
   const close = useCallback(() => setOpen(false), [])
 
-  // Push, don't cover: the page shell slides and shrinks (CSS keys off html[data-menu]).
+  // Push, don't cover: the page shell shrinks about the viewport centre and slides aside (CSS keys off html[data-menu]).
   useEffect(() => {
     const html = document.documentElement
     const shell = document.querySelector<HTMLElement>(".site-shell")
     if (open) {
-      if (shell) shell.style.transformOrigin = `100% ${window.scrollY + window.innerHeight / 2}px`
+      if (shell) {
+        // Shrink about the viewport centre and clip to what was on screen: the card shows the same
+        // view, with even margins top and bottom.
+        const y = window.scrollY
+        shell.style.transformOrigin = `50% ${y + window.innerHeight / 2}px`
+        shell.style.clipPath = `inset(${y}px 0 ${shell.offsetHeight - y - window.innerHeight}px round 32px)`
+      }
       html.dataset.menu = "open"
       shell?.setAttribute("inert", "")
       menuRef.current?.querySelector<HTMLElement>("a, button")?.focus()
     } else if (html.dataset.menu) {
       delete html.dataset.menu
       shell?.removeAttribute("inert")
+      // Keep the clip while the card grows back (300ms), then drop it.
+      setTimeout(() => {
+        if (shell && !html.dataset.menu) shell.style.clipPath = ""
+      }, 320)
       buttonRef.current?.focus()
     }
   }, [open])

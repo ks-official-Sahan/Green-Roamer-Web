@@ -282,12 +282,12 @@
     );
   }
 
-  /* Engraved hills canvas: fades in once the first frame is drawn. */
-  .hills {
+  /* Scene canvas: fades in once the first frame is drawn. */
+  .scene-canvas {
     opacity: 0;
     transition: opacity 300ms var(--ease-out);
   }
-  .hills[data-ready] {
+  .scene-canvas[data-ready] {
     opacity: 1;
   }
 

@@ -2,12 +2,12 @@ import Link from "next/link"
 import { SUBSCRIBE_URL } from "@/lib/links"
 import { HELP_NAV, MAIN_NAV, SOCIAL } from "./nav"
 import { YouTubeMark } from "./icons"
-import { Hills } from "./hills"
+import { Ridges } from "./ridges"
 
 export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-foreground/10 bg-surface">
-      <Hills seed={4.7} paper="surface" fade={[24, 56]} head={0.45} className="block h-28 w-full sm:h-36" />
+      <Ridges seed={4.7} paper="surface" fade={[24, 56]} className="block h-28 w-full sm:h-36" />
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="max-w-xs">
           <Link href="/" className="flex items-center gap-3" aria-label="Green Roamer, home">
