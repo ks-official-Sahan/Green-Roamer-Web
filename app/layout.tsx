@@ -1,6 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import ClientLayout from "./client"
+import "./globals.css"
 import { SITE_URL, SITE_NAME } from "@/lib/site"
 
 const DESCRIPTION =
