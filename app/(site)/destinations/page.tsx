@@ -4,6 +4,7 @@ import { getCatalogue } from "@/lib/youtube"
 import { PageTitle } from "@/components/site/section"
 import { Stamp, LegendLine } from "@/components/site/stamp"
 import { COUNTRY_ORDER } from "@/components/site/countries"
+import { Hills } from "@/components/site/hills"
 
 export const revalidate = 3600
 
@@ -23,16 +24,28 @@ export default async function PlacesPage() {
 
   return (
     <>
-      <PageTitle title="Places" lead="One album page per country. Pick a country to jump to its films.">
-        <nav aria-label="Countries" className="mt-6 flex flex-wrap gap-2">
-          {countries.map((c) => (
-            <a key={c.code} href={`#${c.code}`} className="chip press">
-              {c.name}
-              <span className="tabular text-[13px] opacity-70">{c.films.length + c.shorts.length}</span>
-            </a>
-          ))}
-        </nav>
-      </PageTitle>
+      <div className="relative isolate">
+        {/* The map behind the title, from lg up where the walk has room beside the text: faint under it, full strength to the right. */}
+        <Hills
+          seed={2.9}
+          paper="background"
+          fade={[0, 48]}
+          head={0.5}
+          across={0.8}
+          wander={0.5}
+          className="absolute inset-0 -z-10 hidden size-full lg:block [mask-image:linear-gradient(90deg,rgb(0_0_0/.3)_20%,#000_75%)]"
+        />
+        <PageTitle title="Places" lead="One album page per country. Pick a country to jump to its films.">
+          <nav aria-label="Countries" className="mt-6 flex flex-wrap gap-2">
+            {countries.map((c) => (
+              <a key={c.code} href={`#${c.code}`} className="chip press">
+                {c.name}
+                <span className="tabular text-[13px] opacity-70">{c.films.length + c.shorts.length}</span>
+              </a>
+            ))}
+          </nav>
+        </PageTitle>
+      </div>
 
       {countries.map((c) => (
         <section key={c.code} id={c.code} aria-labelledby={`${c.code}-h`} className="scroll-mt-20 pt-14">

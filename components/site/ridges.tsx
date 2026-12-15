@@ -1,9 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
-
-const VERT = `#version 300 es
-void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`
+import { ShaderCanvas, type ShaderScene } from "./shader-canvas"
 
 // Hill country at dawn, seen side on: seven forested ridges stepping back into haze, fog lying in
 // the valleys between them and drifting, and the sun clearing the far ridge as the page settles.
@@ -110,6 +107,14 @@ void main(){
   o=vec4(col*alpha,alpha);
 }`
 
+const SCENE: ShaderScene = {
+  name: "Ridges",
+  frag: FRAG,
+  fps: 15, // fog and sun move under 1px a frame at this rate, so more frames buy nothing
+  maxPixels: 1.2e6,
+  stillT: 60, // reduced motion: one frame, sun already up
+}
+
 type Props = {
   /** Different seed, different ridges. */
   seed: number
@@ -120,162 +125,7 @@ type Props = {
   className?: string
 }
 
-const FPS = 15 // fog and sun move under 1px a frame at this rate, so more frames buy nothing
-const MAX_PIXELS = 1.2e6
-const STILL_T = 60 // reduced motion: one frame, sun already up
-
-// Dawn over the hill country on a WebGL2 canvas. Decorative: without WebGL2 the canvas stays
-// transparent and the surface behind it shows; with reduced motion it draws one still frame.
+// Dawn over the hill country on a WebGL2 canvas.
 export function Ridges({ seed, paper, fade, className }: Props) {
-  const ref = useRef<HTMLCanvasElement>(null)
-  const [fadeTop, fadeBottom] = fade
-
-  useEffect(() => {
-    const cv = ref.current!
-    const root = document.documentElement
-    const still = matchMedia("(prefers-reduced-motion: reduce)")
-    let t = 0
-    let dpr = 1
-    let frame = 0
-    let last = 0
-    let shown = true
-    let draw: (() => void) | null = null
-    let free = () => {}
-    const ink = { paper: [0, 0, 0], dark: 0 }
-
-    // Resolve the theme token to RGB through a hidden probe, so the canvas follows the CSS.
-    const probe = document.createElement("i")
-    probe.style.display = "none"
-    cv.parentElement!.appendChild(probe)
-    const theme = () => {
-      probe.style.color = `hsl(var(--${paper}))`
-      const m = getComputedStyle(probe).color.match(/[\d.]+/g) ?? ["0", "0", "0"]
-      ink.paper = m.slice(0, 3).map((c) => Number(c) / 255)
-      ink.dark = root.classList.contains("dark") ? 1 : 0
-    }
-
-    const init = () => {
-      const gl = cv.getContext("webgl2", {
-        alpha: true,
-        premultipliedAlpha: true,
-        antialias: false,
-        depth: false,
-        stencil: false,
-        powerPreference: "low-power",
-      })
-      if (!gl) return null
-      const shader = (type: number, src: string) => {
-        const s = gl.createShader(type)!
-        gl.shaderSource(s, src)
-        gl.compileShader(s)
-        return s
-      }
-      const vs = shader(gl.VERTEX_SHADER, VERT)
-      const fs = shader(gl.FRAGMENT_SHADER, FRAG)
-      const prog = gl.createProgram()!
-      gl.attachShader(prog, vs)
-      gl.attachShader(prog, fs)
-      gl.linkProgram(prog)
-      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-        if (!gl.isContextLost()) console.warn("Ridges shader:", gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(prog))
-        return null
-      }
-      gl.useProgram(prog)
-      const u = (n: string) => gl.getUniformLocation(prog, n)
-      const [uRes, uFade, uT, uDark, uPaper] = ["uRes", "uFade", "uT", "uDark", "uPaper"].map(u)
-      gl.uniform1f(u("uSeed"), seed)
-      free = () => {
-        gl.deleteProgram(prog)
-        gl.deleteShader(vs)
-        gl.deleteShader(fs)
-      }
-      return () => {
-        if (!cv.width || !cv.height) return
-        gl.viewport(0, 0, cv.width, cv.height)
-        gl.uniform2f(uRes, cv.width, cv.height)
-        gl.uniform2f(uFade, fadeTop * dpr, fadeBottom * dpr)
-        gl.uniform1f(uT, still.matches ? STILL_T : t % 10000)
-        gl.uniform1f(uDark, ink.dark)
-        gl.uniform3fv(uPaper, ink.paper)
-        gl.drawArrays(gl.TRIANGLES, 0, 3)
-        cv.dataset.ready = ""
-      }
-    }
-
-    const size = () => {
-      const { width, height } = cv.getBoundingClientRect()
-      dpr = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(MAX_PIXELS / Math.max(width * height, 1)))
-      cv.width = Math.round(width * dpr)
-      cv.height = Math.round(height * dpr)
-      draw?.()
-    }
-    const tick = (now: number) => {
-      frame = requestAnimationFrame(tick)
-      if (now - last < 1000 / FPS - 2) return
-      t += Math.min(now - last, 100) / 1000 // a stalled tab doesn't jump the scene
-      last = now
-      draw?.()
-    }
-    const run = () => {
-      cancelAnimationFrame(frame)
-      frame = 0
-      if (draw && shown && !document.hidden && !still.matches) {
-        last = performance.now()
-        frame = requestAnimationFrame(tick)
-      } else draw?.()
-    }
-    const lost = (e: Event) => {
-      e.preventDefault()
-      cancelAnimationFrame(frame)
-      draw = null
-    }
-    const restored = () => {
-      draw = init()
-      run()
-    }
-
-    // Shader compile waits for an idle moment, off the first paint and first input.
-    const idle = "requestIdleCallback" in window
-      ? (cb: () => void) => requestIdleCallback(cb, { timeout: 1500 })
-      : (cb: () => void) => setTimeout(cb, 200)
-    const cancelIdle = window.cancelIdleCallback ?? clearTimeout
-    const handle = idle(() => {
-      theme()
-      draw = init()
-      size()
-      run()
-    })
-
-    const ro = new ResizeObserver(size)
-    ro.observe(cv)
-    const io = new IntersectionObserver(([e]) => {
-      shown = e.isIntersecting
-      run()
-    })
-    io.observe(cv)
-    const mo = new MutationObserver(() => {
-      theme()
-      draw?.()
-    })
-    mo.observe(root, { attributes: true, attributeFilter: ["class"] })
-    still.addEventListener("change", run)
-    document.addEventListener("visibilitychange", run)
-    cv.addEventListener("webglcontextlost", lost)
-    cv.addEventListener("webglcontextrestored", restored)
-    return () => {
-      cancelIdle(handle as number)
-      cancelAnimationFrame(frame)
-      ro.disconnect()
-      io.disconnect()
-      mo.disconnect()
-      still.removeEventListener("change", run)
-      document.removeEventListener("visibilitychange", run)
-      cv.removeEventListener("webglcontextlost", lost)
-      cv.removeEventListener("webglcontextrestored", restored)
-      probe.remove()
-      free()
-    }
-  }, [seed, paper, fadeTop, fadeBottom])
-
-  return <canvas ref={ref} aria-hidden="true" className={`scene-canvas ${className ?? ""}`} />
+  return <ShaderCanvas scene={SCENE} tokens={{ uPaper: paper }} uniforms={{ uSeed: seed }} fade={fade} className={className} />
 }
