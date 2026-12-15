@@ -282,6 +282,15 @@
     );
   }
 
+  /* Engraved hills canvas: fades in once the first frame is drawn. */
+  .hills {
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out);
+  }
+  .hills[data-ready] {
+    opacity: 1;
+  }
+
   /* Cascade: list items enter in sequence, from an already-visible default. */
   .cascade > * {
     animation: cascade-in 200ms var(--ease-out) both;

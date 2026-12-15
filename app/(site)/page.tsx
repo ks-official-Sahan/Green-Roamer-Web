@@ -6,6 +6,7 @@ import { CHANNEL_URL, SUBSCRIBE_URL } from "@/lib/links"
 import { splitTitle, hasSinhala } from "@/lib/film"
 import { Stamp, Strip, watchPath, LegendLine } from "@/components/site/stamp"
 import { SectionHead } from "@/components/site/section"
+import { Hills } from "@/components/site/hills"
 import { Ledger } from "@/components/site/ledger"
 import { YouTubeMark } from "@/components/site/icons"
 import { COUNTRY_ORDER } from "@/components/site/countries"
@@ -29,8 +30,9 @@ export default async function Home() {
   return (
     <>
       {/* First viewport: the newest film as a large stamp, one hook, one main action. */}
-      <section aria-labelledby="hook" className="album-rule">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-8 sm:px-6 md:grid-cols-[1.2fr_1fr] md:gap-14 md:pb-20 md:pt-14">
+      <section aria-labelledby="hook" className="album-rule relative overflow-hidden">
+        <Hills seed={1.3} paper="background" fade={[0, 96]} head={0.12} wander={0.3} className="absolute inset-0 size-full [mask-image:linear-gradient(90deg,#000_45%,rgb(0_0_0/.45)_60%)]" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-8 sm:px-6 md:grid-cols-[1.2fr_1fr] md:gap-14 md:pb-20 md:pt-14">
           <div className="pr-4 pt-6 sm:pr-8">
             <Stamp film={newest} size="hero" priority />
           </div>
