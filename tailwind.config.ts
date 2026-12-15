@@ -2,6 +2,8 @@ import type { Config } from "tailwindcss"
 
 const config: Config = {
   darkMode: ["class"],
+  // hover: utilities apply only on devices that can hover, so taps on touch do not leave stamps lifted.
+  future: { hoverOnlyWhenSupported: true },
   content: [
     "./pages/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
@@ -54,6 +56,13 @@ const config: Config = {
           foreground: "hsl(var(--card-foreground))",
         },
         surface: "hsl(var(--surface))",
+        paper: "hsl(var(--paper))",
+        ink: {
+          lk: "hsl(var(--ink-lk))",
+          it: "hsl(var(--ink-it))",
+          ch: "hsl(var(--ink-ch))",
+          xx: "hsl(var(--ink-xx))",
+        },
         highlight: "hsl(var(--highlight))",
         error: "hsl(var(--error))",
 
@@ -113,8 +122,12 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono: ["var(--font-geist)", "monospace"],
+        sans: ["var(--font-latin)", "var(--font-sinhala)", "Georgia", "serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
+      transitionTimingFunction: {
+        out: "var(--ease-out)",
+        spring: "var(--ease-spring)",
       },
       keyframes: {
         "accordion-down": {

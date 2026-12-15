@@ -7,10 +7,6 @@ const nextConfig = {
     // The old profile page was replaced by the Developer Profile at /developer.
     return [{ source: "/developer-info", destination: "/developer", permanent: true }];
   },
-  experimental: {
-    serverActions: true,
-    // Enable as needed, do not use `output: 'export'`
-  },
   eslint: {
     ignoreDuringBuilds: true,
   },

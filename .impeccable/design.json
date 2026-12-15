@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T13:40:19+00:00",
+  "title": "Design System: Green Roamer",
+  "extensions": {
+    "colorMeta": {
+      "album-cream": {
+        "role": "neutral",
+        "displayName": "Album Cream",
+        "canonical": "hsl(43 30% 94%)",
+        "tonalRamp": [
+          "#2b2821",
+          "#4b4535",
+          "#6d6245",
+          "#928053",
+          "#ac9a6d",
+          "#c2b9a3",
+          "#dedbd4",
+          "#f3f3f1"
+        ]
+      },
+      "album-ink": {
+        "role": "neutral",
+        "displayName": "Album Ink",
+        "canonical": "hsl(90 6% 11%)",
+        "tonalRamp": [
+          "#262725",
+          "#40423e",
+          "#595d55",
+          "#73796c",
+          "#8c9386",
+          "#b2b6af",
+          "#d9dad8",
+          "#f2f2f2"
+        ]
+      },
+      "leaf-green": {
+        "role": "primary",
+        "displayName": "Leaf Green",
+        "canonical": "hsl(145 56% 26%)",
+        "tonalRamp": [
+          "#1d2f25",
+          "#2b553c",
+          "#347f53",
+          "#38ae69",
+          "#51c782",
+          "#96cfae",
+          "#d0e2d7",
+          "#f0f4f2"
+        ]
+      },
+      "card-cream": {
+        "role": "neutral",
+        "displayName": "Card Cream",
+        "canonical": "hsl(45 33% 97%)",
+        "tonalRamp": [
+          "#2c2921",
+          "#4c4633",
+          "#6f6443",
+          "#958450",
+          "#af9e6a",
+          "#c3bba2",
+          "#dedbd3",
+          "#f3f3f1"
+        ]
+      },
+      "surface-cream": {
+        "role": "neutral",
+        "displayName": "Surface Cream",
+        "canonical": "hsl(43 24% 90%)",
+        "tonalRamp": [
+          "#2a2822",
+          "#494437",
+          "#696049",
+          "#8c7e5a",
+          "#a59773",
+          "#bfb8a6",
+          "#dddad5",
+          "#f3f3f1"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "hsl(75 5% 33%)",
+        "tonalRamp": [
+          "#272725",
+          "#41423e",
+          "#5b5d56",
+          "#75786d",
+          "#8f9287",
+          "#b4b5b0",
+          "#d9dad8",
+          "#f2f2f2"
+        ]
+      },
+      "rule-tan": {
+        "role": "neutral",
+        "displayName": "Rule Tan",
+        "canonical": "hsl(40 16% 78%)",
+        "tonalRamp": [
+          "#292724",
+          "#46423a",
+          "#645d4f",
+          "#847862",
+          "#9d927b",
+          "#bbb5aa",
+          "#dbdad6",
+          "#f3f2f2"
+        ]
+      },
+      "field-tan": {
+        "role": "neutral",
+        "displayName": "Field Tan",
+        "canonical": "hsl(40 14% 62%)",
+        "tonalRamp": [
+          "#282724",
+          "#45413b",
+          "#635c50",
+          "#817864",
+          "#9b917e",
+          "#bab5ab",
+          "#dbd9d7",
+          "#f3f2f2"
+        ]
+      },
+      "postal-red": {
+        "role": "tertiary",
+        "displayName": "Postal Red",
+        "canonical": "hsl(6 64% 42%)",
+        "tonalRamp": [
+          "#301e1c",
+          "#582d28",
+          "#84372e",
+          "#b63d2f",
+          "#d05649",
+          "#d39892",
+          "#e3d1cf",
+          "#f4f1f0"
+        ]
+      },
+      "stamp-paper": {
+        "role": "neutral",
+        "displayName": "Stamp Paper",
+        "canonical": "hsl(45 40% 98%)",
+        "tonalRamp": [
+          "#2d2920",
+          "#4f4731",
+          "#74673e",
+          "#9d8849",
+          "#b6a162",
+          "#c7bd9e",
+          "#dfdcd2",
+          "#f4f3f1"
+        ]
+      },
+      "ink-ceylon-maroon": {
+        "role": "secondary",
+        "displayName": "Ceylon Maroon",
+        "canonical": "hsl(340 66% 33%)",
+        "tonalRamp": [
+          "#311c23",
+          "#582738",
+          "#852d4b",
+          "#b82d5c",
+          "#d24775",
+          "#d491a7",
+          "#e3ced5",
+          "#f4f0f2"
+        ]
+      },
+      "ink-italia-blue": {
+        "role": "secondary",
+        "displayName": "Italia Blue",
+        "canonical": "hsl(222 61% 42%)",
+        "tonalRamp": [
+          "#1d2230",
+          "#293756",
+          "#304982",
+          "#3359b3",
+          "#4c73cc",
+          "#93a6d2",
+          "#cfd5e2",
+          "#f0f1f4"
+        ]
+      },
+      "ink-helvetia-red": {
+        "role": "secondary",
+        "displayName": "Helvetia Red",
+        "canonical": "hsl(8 63% 45%)",
+        "tonalRamp": [
+          "#301f1c",
+          "#572f28",
+          "#833a2f",
+          "#b54230",
+          "#cf5c4a",
+          "#d39b92",
+          "#e3d1cf",
+          "#f4f1f0"
+        ]
+      },
+      "ink-road-ochre": {
+        "role": "secondary",
+        "displayName": "Road Ochre",
+        "canonical": "hsl(38 79% 34%)",
+        "tonalRamp": [
+          "#332a1a",
+          "#5d4822",
+          "#8e6724",
+          "#c68920",
+          "#dfa239",
+          "#dbbd8a",
+          "#e5dccc",
+          "#f5f3f0"
+        ]
+      },
+      "stockbook-gray": {
+        "role": "neutral",
+        "displayName": "Stockbook Gray",
+        "canonical": "hsl(100 5% 8%)",
+        "tonalRamp": [
+          "#262725",
+          "#3f423e",
+          "#585d56",
+          "#71786d",
+          "#8a9287",
+          "#b2b5b0",
+          "#d8dad8",
+          "#f2f2f2"
+        ]
+      },
+      "stockbook-card": {
+        "role": "neutral",
+        "displayName": "Stockbook Card",
+        "canonical": "hsl(100 4% 12%)",
+        "tonalRamp": [
+          "#262726",
+          "#3f413e",
+          "#585c57",
+          "#71776f",
+          "#8b9088",
+          "#b2b5b0",
+          "#d9d9d8",
+          "#f2f2f2"
+        ]
+      },
+      "night-text": {
+        "role": "neutral",
+        "displayName": "Night Text",
+        "canonical": "hsl(60 9% 87%)",
+        "tonalRamp": [
+          "#282825",
+          "#43433c",
+          "#5f5f53",
+          "#7c7c69",
+          "#969683",
+          "#b7b7ae",
+          "#dadad7",
+          "#f3f3f2"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "canonical": "hsl(60 4% 64%)",
+        "tonalRamp": [
+          "#272726",
+          "#41413e",
+          "#5c5c57",
+          "#77776f",
+          "#909088",
+          "#b5b5b0",
+          "#d9d9d8",
+          "#f2f2f2"
+        ]
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Night Rule",
+        "canonical": "hsl(100 3% 22%)",
+        "tonalRamp": [
+          "#262726",
+          "#3f413f",
+          "#595b57",
+          "#727670",
+          "#8b8f89",
+          "#b2b4b1",
+          "#d9d9d8",
+          "#f2f2f2"
+        ]
+      },
+      "night-leaf": {
+        "role": "primary",
+        "displayName": "Night Leaf",
+        "canonical": "hsl(142 52% 64%)",
+        "tonalRamp": [
+          "#1e2f24",
+          "#2c533b",
+          "#367c50",
+          "#3ca964",
+          "#56c37e",
+          "#98cdab",
+          "#d0e1d7",
+          "#f1f4f2"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "canonical": "hsl(45 14% 83%)",
+        "tonalRamp": [
+          "#282724",
+          "#45423b",
+          "#635e50",
+          "#817a64",
+          "#9b947e",
+          "#bab6ab",
+          "#dbdad7",
+          "#f3f2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hook and page large titles; 40px mobile to 56-60px wide."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings and mobile menu links; 28px mobile to 36px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Newest film title beside the hero stamp."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Leads and reading text, about 42rem wide."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Stamp captions, nav links, chips, footer links."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Secondary title lines and dates in muted ink."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Latin stamp legends and short list headings; never applied to Sinhala."
+      },
+      "denomination": {
+        "displayName": "Denomination",
+        "purpose": "Running time on a stamp; 18px grid, 30-36px hero."
+      }
+    },
+    "shadows": [
+      {
+        "name": "stamp-lift",
+        "value": "drop-shadow(0 1px 1px hsl(var(--shadow-color) / 0.16)) drop-shadow(0 6px 10px hsl(var(--shadow-color) / 0.12))",
+        "purpose": "Every stamp in light mode; removed in dark mode."
+      },
+      {
+        "name": "pill-light",
+        "value": "inset 0 1px 0 hsl(0 0% 100% / 0.22), 0 1px 1px hsl(var(--shadow-color) / 0.2), 0 6px 14px -4px hsl(var(--shadow-color) / 0.3)",
+        "purpose": "Primary pills in light mode."
+      },
+      {
+        "name": "pill-glow",
+        "value": "inset 0 1px 0 hsl(0 0% 100% / 0.35), 0 0 0 1px hsl(var(--primary) / 0.5), 0 6px 24px -6px hsl(var(--primary) / 0.55)",
+        "purpose": "Primary pills in dark mode; the only glow."
+      },
+      {
+        "name": "card-rest",
+        "value": "0 1px 2px hsl(var(--shadow-color) / 0.08), 0 8px 24px -12px hsl(var(--shadow-color) / 0.2)",
+        "purpose": "Cards in light mode."
+      },
+      {
+        "name": "dark-edge",
+        "value": "inset 0 0 0 1px hsl(var(--foreground) / 0.1)",
+        "purpose": "Cards in dark mode, replacing shadows."
+      },
+      {
+        "name": "shell-lift",
+        "value": "0 1px 2px hsl(var(--shadow-color) / 0.12), 0 24px 48px -12px hsl(var(--shadow-color) / 0.35)",
+        "purpose": "Page shell pushed aside by the mobile menu."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Exponential ease-out for fades, colour and size changes."
+      },
+      {
+        "name": "ease-spring",
+        "value": "linear(0, 0.063, 0.234 8%, 0.771 20%, 0.968 28%, 1.04 35%, 1.046 41%, 1.02 50%, 0.997 63%, 1)",
+        "purpose": "Light spring for movement: press release, stamp lift, menu, theme switch."
+      },
+      {
+        "name": "dur-fast",
+        "value": "150ms",
+        "purpose": "Colour and ring changes."
+      },
+      {
+        "name": "dur-base",
+        "value": "240ms",
+        "purpose": "Fades and filter changes."
+      },
+      {
+        "name": "dur-slow",
+        "value": "300ms",
+        "purpose": "Cap for state transitions and entrances."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px) scale(0.97), 80ms ease-out",
+        "purpose": "Touch-down on pills and icon buttons."
+      },
+      {
+        "name": "cascade",
+        "value": "25ms stagger, max 4 steps",
+        "purpose": "List entrances."
+      },
+      {
+        "name": "draw-on",
+        "value": "900ms ease-out, once",
+        "purpose": "Hero postmark draw; one-shot exception to the cap."
+      },
+      {
+        "name": "roll",
+        "value": "900-1100ms ease-out, once",
+        "purpose": "Ledger rolling numbers; one-shot exception to the cap."
+      },
+      {
+        "name": "large-title",
+        "value": "scroll(root) 0-160px, scale to 0.62",
+        "purpose": "Scroll-driven title shrink; header swap at 80-140px."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition 0.01ms, no delay",
+        "purpose": "prefers-reduced-motion: reduce; postmarks shown drawn."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per screen: Watch on YouTube, Subscribe.",
+      "html": "<a href=\"#\" class=\"ds-pill ds-pill-primary\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M7 4.5v15l12.5-7.5z\" fill=\"currentColor\"/></svg>Watch on YouTube</a>",
+      "css": ".ds-pill{font-family: \"Noto Serif\", Georgia, serif;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding-inline:24px;border-radius:999px;font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;transition:transform 260ms linear(0, 0.063, 0.234 8%, 0.771 20%, 0.968 28%, 1.04 35%, 1.046 41%, 1.02 50%, 0.997 63%, 1),box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);} .ds-pill-primary{background:hsl(var(--primary, 145 56% 26%));color:hsl(var(--primary-foreground, 45 33% 97%));box-shadow:inset 0 1px 0 hsl(0 0% 100% / 0.22),0 1px 1px hsl(40 30% 20% / 0.2),0 6px 14px -4px hsl(40 30% 20% / 0.3);} .ds-pill-primary:hover{background:hsl(var(--primary, 145 56% 26%) / 0.92);} .ds-pill:focus-visible{outline:2px solid hsl(var(--primary, 145 56% 26%));outline-offset:2px;} .ds-pill:active{transform:translateY(1px) scale(0.97);transition-duration:80ms;transition-timing-function:ease-out;}"
+    },
+    {
+      "name": "Quiet Pill",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action beside a primary pill.",
+      "html": "<a href=\"#\" class=\"ds-pill-quiet\">Browse the album</a>",
+      "css": ".ds-pill-quiet{font-family: \"Noto Serif\", Georgia, serif;display:inline-flex;align-items:center;min-height:48px;padding-inline:24px;border-radius:999px;font-size:17px;font-weight:600;color:hsl(var(--foreground, 90 6% 11%));text-decoration:none;box-shadow:inset 0 0 0 1px hsl(var(--foreground, 90 6% 11%) / 0.32);transition:transform 260ms linear(0, 0.063, 0.234 8%, 0.771 20%, 0.968 28%, 1.04 35%, 1.046 41%, 1.02 50%, 0.997 63%, 1),background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);} .ds-pill-quiet:hover{background:hsl(var(--foreground, 90 6% 11%) / 0.05);} .ds-pill-quiet:focus-visible{outline:2px solid hsl(var(--primary, 145 56% 26%));outline-offset:2px;} .ds-pill-quiet:active{transform:translateY(1px) scale(0.97);transition-duration:80ms;}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Country and type filters over the album.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-chip\" aria-pressed=\"true\">All films</button><button class=\"ds-chip\" aria-pressed=\"false\">Sri Lanka</button><button class=\"ds-chip\" aria-pressed=\"false\">Italia</button></div>",
+      "css": ".ds-chip{font-family: \"Noto Serif\", Georgia, serif;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:16px;border:0;border-radius:999px;background:transparent;font-size:15px;font-weight:500;color:hsl(var(--foreground, 90 6% 11%));box-shadow:inset 0 0 0 1px hsl(var(--foreground, 90 6% 11%) / 0.2);cursor:pointer;transition:background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),color 150ms cubic-bezier(0.22, 1, 0.36, 1),transform 260ms linear(0, 0.063, 0.234 8%, 0.771 20%, 0.968 28%, 1.04 35%, 1.046 41%, 1.02 50%, 0.997 63%, 1);} .ds-chip:hover{background:hsl(var(--foreground, 90 6% 11%) / 0.05);} .ds-chip[aria-pressed=\"true\"]{background:hsl(var(--foreground, 90 6% 11%));color:hsl(var(--background, 43 30% 94%));box-shadow:none;} .ds-chip:focus-visible{outline:2px solid hsl(var(--primary, 145 56% 26%));outline-offset:2px;} .ds-chip:active{transform:translateY(1px) scale(0.97);}"
+    },
+    {
+      "name": "Floating-Label Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text field whose label floats up instead of vanishing.",
+      "html": "<label class=\"ds-field\"><input class=\"ds-field-input\" placeholder=\" \" /><span class=\"ds-field-label\">Your name</span></label>",
+      "css": ".ds-field{position:relative;display:block;max-width:360px;} .ds-field-input{font-family: \"Noto Serif\", Georgia, serif;width:100%;box-sizing:border-box;min-height:56px;padding:24px 16px 8px;border:0;border-radius:12px;background:hsl(var(--card, 45 33% 97%));font-size:17px;color:hsl(var(--foreground, 90 6% 11%));box-shadow:inset 0 0 0 1px hsl(var(--input, 40 14% 62%) / 0.7);transition:box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);} .ds-field-input:hover{box-shadow:inset 0 0 0 1px hsl(var(--foreground, 90 6% 11%) / 0.6);} .ds-field-input:focus{outline:none;box-shadow:inset 0 0 0 2px hsl(var(--primary, 145 56% 26%));} .ds-field-label{font-family: \"Noto Serif\", Georgia, serif;position:absolute;left:16px;top:17px;font-size:17px;color:hsl(var(--muted-foreground, 75 5% 33%));pointer-events:none;transform-origin:0 0;transition:transform 200ms cubic-bezier(0.22, 1, 0.36, 1),color 150ms cubic-bezier(0.22, 1, 0.36, 1);} .ds-field-input:focus + .ds-field-label,.ds-field-input:not(:placeholder-shown) + .ds-field-label{transform:translateY(-10px) scale(0.76);} .ds-field-input:focus + .ds-field-label{color:hsl(var(--primary, 145 56% 26%));}"
+    },
+    {
+      "name": "Top Bar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky top bar with pill nav links and the current page marked.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link\" aria-current=\"page\">Films</a><a href=\"#\" class=\"ds-nav-link\">Shorts</a><a href=\"#\" class=\"ds-nav-link\">Destinations</a><a href=\"#\" class=\"ds-nav-link\">About</a></nav>",
+      "css": ".ds-nav{display:flex;gap:4px;align-items:center;height:64px;padding-inline:16px;background:hsl(var(--background, 43 30% 94%) / 0.95);border-bottom:1px solid hsl(var(--foreground, 90 6% 11%) / 0.1);} .ds-nav-link{font-family: \"Noto Serif\", Georgia, serif;display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;color:hsl(var(--muted-foreground, 75 5% 33%));transition:color 150ms cubic-bezier(0.22, 1, 0.36, 1),background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);} .ds-nav-link:hover{color:hsl(var(--foreground, 90 6% 11%));background:hsl(var(--foreground, 90 6% 11%) / 0.05);} .ds-nav-link[aria-current=\"page\"]{color:hsl(var(--foreground, 90 6% 11%));background:hsl(var(--foreground, 90 6% 11%) / 0.07);} .ds-nav-link:focus-visible{outline:2px solid hsl(var(--primary, 145 56% 26%));outline-offset:2px;}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Form and info cards on the album page.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Keep the walks coming</h3><p class=\"ds-card-body\">A coffee pays for a train ticket to the next trailhead.</p></div>",
+      "css": ".ds-card{font-family: \"Noto Serif\", Georgia, serif;max-width:320px;padding:24px;border-radius:24px;background:hsl(var(--card, 45 33% 97%));color:hsl(var(--foreground, 90 6% 11%));box-shadow:0 1px 2px hsl(40 30% 20% / 0.08),0 8px 24px -12px hsl(40 30% 20% / 0.2);} .ds-card-title{margin:0;font-size:20px;font-weight:600;} .ds-card-body{margin:8px 0 0;font-size:15px;line-height:1.5;color:hsl(var(--muted-foreground, 75 5% 33%));}"
+    },
+    {
+      "name": "Stamp",
+      "kind": "custom",
+      "refersTo": "stamp",
+      "description": "A film as a perforated stamp: duotone still in the country ink, bilingual legend, denomination.",
+      "html": "<a href=\"#\" class=\"ds-stamp\" style=\"--ink:340 66% 33%\"><div class=\"ds-perf\"><div class=\"ds-still\"></div><div class=\"ds-stamp-foot\"><span><span lang=\"si\">ශ්‍රී ලංකා</span> · <span class=\"ds-legend\">Sri Lanka</span></span><span class=\"ds-denom\">24:10</span></div></div></a>",
+      "css": ".ds-stamp{display:inline-block;width:240px;text-decoration:none;border-radius:6px;transition:transform 300ms linear(0, 0.063, 0.234 8%, 0.771 20%, 0.968 28%, 1.04 35%, 1.046 41%, 1.02 50%, 0.997 63%, 1);} .ds-stamp:hover{transform:translateY(-4px);} .ds-stamp:active{transform:scale(0.985);} .ds-stamp:focus-visible{outline:2px solid hsl(var(--primary, 145 56% 26%));outline-offset:4px;} .ds-perf{--r:5px;--g:15px;padding:var(--r);background:hsl(var(--paper, 45 40% 98%));-webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle,#0000 var(--r),#000 calc(var(--r) + 0.5px)) calc(var(--g) / -2) calc(var(--g) / -2) / var(--g) var(--g) round;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle,#0000 var(--r),#000 calc(var(--r) + 0.5px)) calc(var(--g) / -2) calc(var(--g) / -2) / var(--g) var(--g) round;filter:drop-shadow(0 1px 1px hsl(40 30% 20% / 0.16)) drop-shadow(0 6px 10px hsl(40 30% 20% / 0.12));} .ds-still{aspect-ratio:16/9;margin:5px;background:linear-gradient(160deg,hsl(var(--ink)) 0%,hsl(var(--ink) / 0.55) 60%,hsl(var(--ink) / 0.8) 100%);} .ds-stamp-foot{font-family: \"Noto Serif\", Georgia, serif;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:8px 5px 5px;font-size:13px;color:hsl(var(--ink));} .ds-legend{font-variation-settings:\"wdth\" 70;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;font-size:0.8em;} .ds-stamp [lang=\"si\"]{letter-spacing:0;text-transform:none;font-weight:600;} .ds-denom{font-size:18px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;font-variation-settings:\"wdth\" 75;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Ceylon Stamp Album",
+    "overview": "The site is a collector's album for a walking channel. Each film is a stamp: a perforated paper tile carrying an engraved-duotone still, a bilingual legend in its country's ink, the running time as its denomination, and a round postmark with the upload date. The page around the stamps is quiet chrome in two inks, cream album paper and near-black type with a single leaf green, so the colour on the page belongs to the films.\n\nLight mode is a cream album leaf; dark mode is a deep-gray stockbook page, never pure black, where the stamps keep light paper and sit on the page like real stamps under a desk lamp. Density is low: one hook, one action, and stamps arranged in glassine strips that snap whole stamps into view with the next one peeking.\n\nMotion is CSS-only and physical. Controls sink on press and spring back; titles shrink with the scroll instead of vanishing; postmarks draw on once. Nothing loops and nothing waits on JavaScript.",
+    "keyCharacteristics": [
+      "Perforated stamp tiles with engraved duotone stills that turn to full colour on hover or focus.",
+      "Bilingual legends: Sinhala first, condensed Latin capitals after.",
+      "One serif superfamily (Noto Serif with Noto Serif Sinhala), hierarchy from width axis, weight and size.",
+      "Two-ink chrome; country inks only on stamps.",
+      "Pill controls with light from above; a soft green glow only on the dark-mode primary pill.",
+      "CSS-only motion on a spring `linear()` curve, capped at 300ms for state changes."
+    ],
+    "rules": [
+      {
+        "name": "The Spring Rule",
+        "body": "All motion is CSS: transitions, keyframes and scroll-driven animations, no animation library and no `requestAnimationFrame`. State changes and entrances use the exponential ease-out or the light spring (a `linear()` curve) and last no longer than 300ms. The only longer motions are the one-shot postmark draw-on (900ms) and the rolling numbers in the ledger (900 to 1100ms), which play once and settle.",
+        "section": "motion"
+      },
+      {
+        "name": "The Scroll Title Rule",
+        "body": "A page's large title shrinks to 62% over the first 160px of scroll, and between 80px and 140px the top bar swaps the wordmark for the page title. Both are scroll-driven CSS animations behind `@supports (animation-timeline: scroll())`; without support the title stays still.",
+        "section": "motion"
+      },
+      {
+        "name": "The Reduced Motion Rule",
+        "body": "Under `prefers-reduced-motion: reduce`, every animation and transition collapses to 0.01ms with no delay, and postmarks render already drawn. Nothing essential depends on motion.",
+        "section": "motion"
+      },
+      {
+        "name": "The Two Inks Rule",
+        "body": "Chrome uses only ink (text colour at varying opacity) and leaf green. Country inks appear only on stamps, set per stamp through a single `--ink` variable chosen from the film's country.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Adaptation Rule",
+        "body": "The country inks deliberately depart from the direction contract's palette. Sri Lanka prints in the flag's maroon, not a generic red. Italy prints in blue, not green, because a green stamp ink would collide with the leaf-green chrome accent and blur the Two Inks Rule. Any new country gets an ink that differs in hue from leaf green and from the existing four.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stockbook Rule",
+        "body": "Dark mode is a deep gray page (8% lightness), never pure black. Body text sits at about 87% lightness, never pure white. Photographs dim to 82% brightness. Stamps keep light paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sinhala Rule",
+        "body": "Sinhala never takes letter-spacing or uppercase. Any element marked `lang=\"si\"` resets tracking to 0 and case transforms to none, overriding every label or legend style. Only Latin runs are tracked and capitalised. Mark every Sinhala run with `lang=\"si\"`.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Hierarchy comes from the width axis, weight, size and case of Noto Serif, never from a second typeface.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glow Rule",
+        "body": "Glow is reserved for the primary pill in dark mode. No other element glows in either mode.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Perforation Rule",
+        "body": "Perforated edges belong to stamps: the film stamps, the brand mark in the header, and the return-to-sender stamp on error pages. The empty \"next walk\" slot is drawn as a dashed outline, not a stamp. Buttons, cards, panels and other chrome never take perforations.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** set every film as a stamp: perforated paper, engraved duotone in its country ink, bilingual legend, denomination, postmark.",
+      "**Do** keep chrome to ink and leaf green, and set each stamp's colour through its country `--ink`.",
+      "**Do** mark Sinhala runs with `lang=\"si\"` so they lose tracking and capitals.",
+      "**Do** keep primary actions as 48px leaf-green pills that sink on press and spring back.",
+      "**Do** keep state transitions at or under 300ms on the shared ease-out or spring curves, in CSS only, with the reduced-motion block in force.",
+      "**Do** keep dark mode deep gray with text at about 87% and light stamp paper, and let only the primary pill glow."
+    ],
+    "donts": [
+      "**Don't** perforate buttons, cards, panels or any chrome that is not a stamp.",
+      "**Don't** give a stamp a green ink, or any ink close to leaf green.",
+      "**Don't** letter-space or uppercase Sinhala.",
+      "**Don't** use pure black backgrounds or pure white text in dark mode.",
+      "**Don't** add a second typeface; vary width, weight and size of Noto Serif instead.",
+      "**Don't** add an animation library or JavaScript-driven animation for UI motion."
+    ]
+  }
+}

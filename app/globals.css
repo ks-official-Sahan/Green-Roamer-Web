@@ -2,86 +2,119 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
-
+/*
+ * Ceylon Stamp Album.
+ * Light = a cream album page, dark = a black stockbook page.
+ * Chrome uses two inks (ink + leaf green); country inks live only on stamps.
+ * shadcn variable names are kept so the admin console inherits the palette unchanged in structure.
+ */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 142 76% 36%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 43 74% 66%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 142 76% 36%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    --background: 43 30% 94%;
+    --foreground: 90 6% 11%;
+    --card: 45 33% 97%;
+    --card-foreground: 90 6% 11%;
+    --popover: 45 33% 97%;
+    --popover-foreground: 90 6% 11%;
+    --primary: 145 56% 26%;
+    --primary-foreground: 45 33% 97%;
+    --secondary: 43 24% 88%;
+    --secondary-foreground: 90 6% 11%;
+    --muted: 43 24% 89%;
+    --muted-foreground: 75 5% 33%;
+    --accent: 43 24% 87%;
+    --accent-foreground: 90 6% 11%;
+    --destructive: 6 64% 42%;
+    --destructive-foreground: 45 33% 97%;
+    --border: 40 16% 78%;
+    --input: 40 14% 45%;
+    --ring: 145 56% 26%;
     --radius: 0.75rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --surface: 43 24% 90%;
+    --highlight: 145 40% 88%;
+    --error: 6 64% 42%;
+
+    /* Stamp paper and the per-country inks (light) */
+    --paper: 45 40% 98%;
+    --paper-edge: 40 16% 82%;
+    /* Cancel ink sits on stamp paper, which stays light in both themes: one dark ink for both. */
+    --postmark: 60 6% 16%;
+    --ink-lk: 340 66% 33%;
+    --ink-it: 222 61% 42%;
+    --ink-ch: 8 63% 45%;
+    --ink-xx: 38 79% 34%;
+
+    --shadow-color: 40 30% 20%;
+    --image-dim: 1;
+
+    --chart-1: 145 56% 26%;
+    --chart-2: 222 61% 42%;
+    --chart-3: 340 66% 33%;
+    --chart-4: 38 79% 34%;
+    --chart-5: 8 63% 45%;
+
+    --sidebar-background: 43 26% 91%;
+    --sidebar-foreground: 90 6% 15%;
+    --sidebar-primary: 145 56% 26%;
+    --sidebar-primary-foreground: 45 33% 97%;
+    --sidebar-accent: 43 24% 86%;
+    --sidebar-accent-foreground: 90 6% 11%;
+    --sidebar-border: 40 16% 78%;
+    --sidebar-ring: 145 56% 26%;
+
+    /* Motion: exponential ease-out and a light spring (CSS linear() easing). */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: linear(0, 0.063, 0.234 8%, 0.771 20%, 0.968 28%, 1.04 35%, 1.046 41%, 1.02 50%, 0.997 63%, 1);
+    --dur-fast: 150ms;
+    --dur-base: 240ms;
+    --dur-slow: 300ms;
   }
 
   .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 142 76% 36%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 43 74% 66%;
-    --accent-foreground: 0 0% 49%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 142 76% 36%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Deep gray stockbook, never pure black; text at ~87%. */
+    --background: 100 5% 8%;
+    --foreground: 60 9% 87%;
+    --card: 100 4% 12%;
+    --card-foreground: 60 9% 87%;
+    --popover: 100 4% 14%;
+    --popover-foreground: 60 9% 87%;
+    --primary: 142 52% 64%;
+    --primary-foreground: 120 20% 8%;
+    --secondary: 100 4% 16%;
+    --secondary-foreground: 60 9% 87%;
+    --muted: 100 4% 15%;
+    --muted-foreground: 60 4% 64%;
+    --accent: 100 4% 18%;
+    --accent-foreground: 60 9% 87%;
+    --destructive: 6 70% 62%;
+    --destructive-foreground: 120 20% 8%;
+    --border: 100 3% 22%;
+    --input: 100 3% 50%;
+    --ring: 142 52% 64%;
+
+    --surface: 100 4% 11%;
+    --highlight: 142 30% 18%;
+    --error: 6 70% 62%;
+
+    --paper: 45 14% 83%;
+    --paper-edge: 45 8% 60%;
+    --ink-lk: 340 50% 30%;
+    --ink-it: 222 50% 36%;
+    --ink-ch: 8 55% 40%;
+    --ink-xx: 38 70% 26%;
+
+    --shadow-color: 0 0% 0%;
+    --image-dim: 0.82;
+
+    --sidebar-background: 100 4% 10%;
+    --sidebar-foreground: 60 9% 87%;
+    --sidebar-primary: 142 52% 64%;
+    --sidebar-primary-foreground: 120 20% 8%;
+    --sidebar-accent: 100 4% 16%;
+    --sidebar-accent-foreground: 60 9% 87%;
+    --sidebar-border: 100 3% 22%;
+    --sidebar-ring: 142 52% 64%;
   }
 }
 
@@ -90,117 +123,699 @@ body {
     @apply border-border;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.5) transparent;
+    scrollbar-gutter: stable;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-variation-settings: "wdth" 100;
+    font-feature-settings: "kern", "liga";
+  }
+
+  /* Sinhala never takes tracking or case transforms; only Latin runs do. */
+  :lang(si) {
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.22);
+    color: hsl(var(--foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  input,
+  textarea {
+    caret-color: hsl(var(--primary));
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-/* Custom animations */
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0px);
+@layer components {
+  /* Kept for the admin console, which still uses these class names. */
+  .container-width {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
-  50% {
-    transform: translateY(-10px);
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .bg-surface {
+    background: hsl(var(--surface));
+  }
+
+  .glass-effect {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .text-gradient {
+    color: hsl(var(--primary));
+  }
+
+  /* Condensed Latin caps for stamp legends and labels. */
+  .legend {
+    font-variation-settings: "wdth" 70;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+  }
+
+  .display {
+    font-variation-settings: "wdth" 80;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  /*
+   * Perforated stamp edge: holes sit on every tile corner, a solid content-box
+   * layer covers the interior so only the edge is bitten.
+   */
+  .perforated {
+    --perf-r: 5px;
+    --perf-g: 15px;
+    padding: var(--perf-r);
+    background: hsl(var(--paper));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      radial-gradient(circle, #0000 var(--perf-r), #000 calc(var(--perf-r) + 0.5px))
+        calc(var(--perf-g) / -2) calc(var(--perf-g) / -2) / var(--perf-g) var(--perf-g) round;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      radial-gradient(circle, #0000 var(--perf-r), #000 calc(var(--perf-r) + 0.5px))
+        calc(var(--perf-g) / -2) calc(var(--perf-g) / -2) / var(--perf-g) var(--perf-g) round;
+  }
+
+  /* Light from above: the shadow falls down. Dark mode drops it: the light paper already reads as raised. */
+  .stamp-lift {
+    filter: drop-shadow(0 1px 1px hsl(var(--shadow-color) / 0.16)) drop-shadow(0 6px 10px hsl(var(--shadow-color) / 0.12));
+    transition: filter var(--dur-base) var(--ease-out), transform var(--dur-slow) var(--ease-spring);
+  }
+
+  .dark .stamp-lift {
+    filter: none;
+  }
+
+  /* Engraved duotone: the still is printed in its country's ink until hovered or focused. */
+  .duotone {
+    position: relative;
+    isolation: isolate;
+    background: hsl(var(--ink));
+  }
+
+  .duotone img {
+    filter: grayscale(1) contrast(1.15) brightness(calc(1.05 * var(--image-dim)));
+    mix-blend-mode: screen;
+    transition: filter var(--dur-slow) var(--ease-out), mix-blend-mode 0s var(--dur-slow);
+  }
+
+  .stamp:is(:hover, :focus-visible) .duotone img,
+  .duotone[data-color="true"] img {
+    filter: grayscale(0) contrast(1) brightness(var(--image-dim));
+    mix-blend-mode: normal;
+    transition: filter var(--dur-slow) var(--ease-out);
+  }
+
+  /* Glassine strip: horizontal row of whole stamps, the next one peeking. */
+  .glassine {
+    background: linear-gradient(hsl(var(--foreground) / 0.035), hsl(var(--foreground) / 0.06));
+    border-block: 1px solid hsl(var(--foreground) / 0.1);
+  }
+
+  /* Album page ruling lines, as printed on stockbook leaves. */
+  .album-rule {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 47px,
+      hsl(var(--foreground) / 0.05) 47px,
+      hsl(var(--foreground) / 0.05) 48px
+    );
+  }
+
+  /* Cascade: list items enter in sequence, from an already-visible default. */
+  .cascade > * {
+    animation: cascade-in 200ms var(--ease-out) both;
+    animation-delay: calc(min(var(--i, 0), 4) * 25ms);
+  }
+
+  /* Draw-on for postmarks and route lines. One-shot reveal, not tap feedback: exempt from the 300ms cap. */
+  .draw-on {
+    stroke-dasharray: var(--len, 400);
+    stroke-dashoffset: var(--len, 400);
+    animation: draw 900ms var(--ease-out) forwards;
+    animation-delay: var(--draw-delay, 150ms);
+  }
+  /* ---------- Site chrome ---------- */
+
+  /* The page shell. When the mobile menu opens it slides left and shrinks to 86%, so the menu sits underneath. */
+  .site-shell {
+    position: relative;
+    z-index: 1;
+    min-height: 100dvh;
+    background: hsl(var(--background));
+    transition: transform 300ms var(--ease-spring), border-radius 300ms var(--ease-out), box-shadow 300ms var(--ease-out);
+  }
+
+  html[data-menu="open"] {
+    overflow: hidden;
+  }
+
+  html[data-menu="open"] body {
+    background: hsl(var(--surface));
+  }
+
+  html[data-menu="open"] .site-shell {
+    transform: translateX(min(-68vw, -15rem)) scale(0.86);
+    border-radius: 28px;
+    overflow: clip;
+    box-shadow: 0 1px 2px hsl(var(--shadow-color) / 0.12), 0 24px 48px -12px hsl(var(--shadow-color) / 0.35);
+  }
+
+  html.dark[data-menu="open"] .site-shell {
+    box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.14);
+  }
+
+  .site-menu {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(24px);
+    transition: opacity 240ms var(--ease-out), transform 300ms var(--ease-spring), visibility 0s 300ms;
+  }
+
+  html[data-menu="open"] .site-menu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 240ms var(--ease-out) 60ms, transform 300ms var(--ease-spring) 40ms, visibility 0s;
+  }
+
+  /* Primary pill: 48px tall, 24px sides, 17px semibold, light from above. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding-inline: 24px;
+    border-radius: 999px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 260ms var(--ease-spring), box-shadow 200ms var(--ease-out), background-color 200ms var(--ease-out);
+  }
+
+  .pill svg {
+    width: 20px;
+    height: 20px;
+    flex: none;
+  }
+
+  .pill-primary {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow:
+      inset 0 1px 0 hsl(0 0% 100% / 0.22),
+      0 1px 1px hsl(var(--shadow-color) / 0.2),
+      0 6px 14px -4px hsl(var(--shadow-color) / 0.3);
+  }
+
+  .pill-primary:hover {
+    background: hsl(var(--primary) / 0.92);
+  }
+
+  .dark .pill-primary {
+    box-shadow:
+      inset 0 1px 0 hsl(0 0% 100% / 0.35),
+      0 0 0 1px hsl(var(--primary) / 0.5),
+      0 6px 24px -6px hsl(var(--primary) / 0.55);
+  }
+
+  .pill-quiet {
+    color: hsl(var(--foreground));
+    box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.32);
+  }
+
+  .pill-quiet:hover {
+    background: hsl(var(--foreground) / 0.05);
+  }
+
+  .pill-sm {
+    min-height: 40px;
+    padding-inline: 18px;
+    font-size: 15px;
+  }
+
+  /* Press: sink on touch-down, spring back on release. */
+  .press:active {
+    transform: translateY(1px) scale(0.97);
+    transition-duration: 80ms;
+    transition-timing-function: var(--ease-out);
+  }
+
+  /* Nav links: the hit area is wider than the text, so the pointer path stays wide. */
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    color: hsl(var(--muted-foreground));
+    transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+  }
+
+  .nav-link:hover {
+    color: hsl(var(--foreground));
+    background: hsl(var(--foreground) / 0.05);
+  }
+
+  .nav-link[aria-current="page"] {
+    color: hsl(var(--foreground));
+    background: hsl(var(--foreground) / 0.07);
+  }
+
+  /* Sun into moon: the sun's disc is bitten by a sliding mask and its rays fold away. */
+  /* !important: next-themes freezes every transition during the switch (disableTransitionOnChange); the toggle itself must still morph. */
+  .sunmoon .bite {
+    transform: translate(10px, -6px);
+    transition: transform 300ms var(--ease-spring) !important;
+  }
+
+  .sunmoon .disc {
+    transform-origin: center;
+    transition: transform 300ms var(--ease-spring) !important;
+  }
+
+  .sunmoon .rays {
+    transform-origin: center;
+    transition: transform 300ms var(--ease-spring), opacity 200ms var(--ease-out) !important;
+  }
+
+  .dark .sunmoon .bite {
+    transform: translate(0, 0);
+  }
+
+  .dark .sunmoon .disc {
+    transform: scale(1.5);
+  }
+
+  .dark .sunmoon .rays {
+    transform: rotate(-60deg) scale(0.4);
+    opacity: 0;
+  }
+
+  /* Filter chips. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    color: hsl(var(--foreground));
+    box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.2);
+    transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), box-shadow 150ms var(--ease-out),
+      transform 260ms var(--ease-spring);
+  }
+
+  .chip:hover {
+    background: hsl(var(--foreground) / 0.05);
+  }
+
+  .chip[aria-pressed="true"] {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+    box-shadow: none;
+  }
+
+  /* Rolling numbers: each digit is a column of 0-9 that rolls to its value. */
+  .roll {
+    display: inline-flex;
+    overflow: hidden;
+    height: 1.15em;
+    line-height: 1.15;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* A roll needs travel to read as a roll: exempt from the 300ms cap, like the postmark draw. */
+  .roll-col {
+    display: flex;
+    flex-direction: column;
+    transform: translateY(calc(var(--d) * -1.15em));
+    transition: transform 900ms var(--ease-out);
+    transition-delay: calc(var(--p, 0) * 50ms);
+    animation: roll-in 1100ms var(--ease-out) backwards;
+    animation-delay: calc(var(--p, 0) * 60ms);
+  }
+
+  /* Return to sender: the stamp lands once. Individual scale/rotate keep the rotate utility intact. */
+  .stamp-land {
+    animation: stamp-land 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+
+  /* After a jump to a country, its heading eases in so you see where you landed. */
+  section:target h2 {
+    animation: cascade-in var(--dur-slow) var(--ease-out);
+  }
+
+  /* Submit label: the new words rise in, so the button morphs instead of swapping. */
+  .morph-in {
+    animation: morph-in 200ms var(--ease-out) both;
+  }
+
+  /* Text fields: the label floats up instead of vanishing like a placeholder. */
+  .field {
+    position: relative;
+  }
+
+  .field-input {
+    width: 100%;
+    min-height: 56px;
+    padding: 24px 16px 8px;
+    border-radius: 12px;
+    background: hsl(var(--card));
+    font-size: 17px;
+    color: hsl(var(--foreground));
+    box-shadow: inset 0 0 0 1px hsl(var(--input));
+    /* Forced-colours mode drops box-shadows; a transparent border and outline become visible there. */
+    border: 1px solid transparent;
+    transition: box-shadow 150ms var(--ease-out);
+  }
+
+  .field-input:hover {
+    box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.6);
+  }
+
+  .field-input:focus {
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 2px hsl(var(--ring));
+  }
+
+  .field-input::placeholder {
+    color: transparent;
+  }
+
+  .field-input:focus::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+
+  textarea.field-input {
+    min-height: 140px;
+    resize: vertical;
+    padding-top: 28px;
+  }
+
+  .field-label {
+    position: absolute;
+    left: 16px;
+    top: 17px;
+    font-size: 17px;
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+    transform-origin: 0 0;
+    transition: transform 200ms var(--ease-out), color 150ms var(--ease-out);
+  }
+
+  .field-input:focus + .field-label,
+  .field-input:not(:placeholder-shown) + .field-label,
+  .field-label[data-fixed] {
+    transform: translateY(-10px) scale(0.76);
+  }
+
+  .field-input:focus + .field-label {
+    color: hsl(var(--primary));
+  }
+
+  select.field-input {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 22px) 26px, calc(100% - 16px) 26px;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+  }
+
+  /* Star rating: stars 1-5 in reading order (arrow keys move the expected way); every star up to the
+     picked or hovered one fills, then the picked one turns. Each input+label pair sits in its own span. */
+  .stars {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .stars input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .stars label {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    color: hsl(var(--foreground) / 0.55);
+    cursor: pointer;
+    transition: color 150ms var(--ease-out), transform 300ms var(--ease-spring);
+  }
+
+  .stars:has(> :nth-child(1) input:checked) > :nth-child(-n + 1) label,
+  .stars:has(> :nth-child(2) input:checked) > :nth-child(-n + 2) label,
+  .stars:has(> :nth-child(3) input:checked) > :nth-child(-n + 3) label,
+  .stars:has(> :nth-child(4) input:checked) > :nth-child(-n + 4) label,
+  .stars:has(> :nth-child(5) input:checked) > :nth-child(-n + 5) label {
+    color: hsl(var(--primary));
+  }
+
+  /* Hover preview only with a real pointer: on touch a sticky :hover would show the wrong rating. */
+  @media (hover: hover) and (pointer: fine) {
+    .stars:has(> :nth-child(1) label:hover) > :nth-child(-n + 1) label,
+    .stars:has(> :nth-child(2) label:hover) > :nth-child(-n + 2) label,
+    .stars:has(> :nth-child(3) label:hover) > :nth-child(-n + 3) label,
+    .stars:has(> :nth-child(4) label:hover) > :nth-child(-n + 4) label,
+    .stars:has(> :nth-child(5) label:hover) > :nth-child(-n + 5) label {
+      color: hsl(var(--primary));
+    }
+  }
+
+  /* Fill, then turn: the rotation waits for the colour. */
+  .stars input:checked + label {
+    transform: rotate(72deg) scale(1.12);
+    transition: color 120ms var(--ease-out), transform 220ms var(--ease-spring) 80ms;
+  }
+
+  .stars input:focus-visible + label {
+    outline: 2px solid hsl(var(--ring));
+  }
+
+  /* FAQ: the answer grows and makes room instead of snapping open. */
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 300ms var(--ease-out), content-visibility 300ms allow-discrete;
+  }
+
+  .faq[open]::details-content {
+    block-size: auto;
+  }
+
+  /* Browsers without ::details-content still get the answer easing in. */
+  @supports not selector(::details-content) {
+    .faq[open] > :not(summary) {
+      animation: cascade-in var(--dur-base) var(--ease-out);
+    }
+  }
+
+  .faq summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq .faq-mark {
+    transition: transform 300ms var(--ease-spring);
+  }
+
+  .faq[open] .faq-mark {
+    transform: rotate(45deg);
+  }
+
+  /* Large titles shrink as the page scrolls instead of vanishing. */
+  .large-title {
+    transform-origin: 0 100%;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .large-title {
+      animation: title-shrink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 160px;
+    }
+  }
+
+  /* The page title takes over the top bar once the large title has scrolled away. */
+  .header-title {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .header-swap {
+      animation: swap-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 80px 140px;
+    }
+
+    .header-title {
+      animation: swap-in linear both;
+      animation-timeline: scroll(root);
+      animation-range: 80px 140px;
+    }
+  }
+
+
+  /* Strip of stamps: whole stamps snap, the next one peeks. */
+  .strip {
+    --strip-pad: max(16px, calc((100vw - 72rem) / 2 + 24px));
+    display: grid;
+    grid-auto-flow: column;
+    gap: 20px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--strip-pad, 16px);
+    padding: 24px var(--strip-pad, 16px) 28px;
+    scrollbar-width: thin;
+  }
+
+  .strip > * {
+    scroll-snap-align: start;
   }
 }
 
-@keyframes pulse-glow {
-
-  0%,
-  100% {
-    box-shadow: 0 0 20px rgba(var(--primary), 0.3);
-  }
-
-  50% {
-    box-shadow: 0 0 30px rgba(var(--primary), 0.6);
+@keyframes cascade-in {
+  from {
+    opacity: 0.001;
+    transform: translateY(10px);
   }
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+@keyframes stamp-land {
+  from {
+    opacity: 0;
+    scale: 1.12;
+    rotate: -6deg;
+  }
 }
 
-.animate-pulse-glow {
-  animation: pulse-glow 2s ease-in-out infinite;
+@keyframes morph-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    transform: translateY(4px);
+  }
 }
 
-/* Glass effect */
-.glass-effect {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+@keyframes roll-in {
+  from {
+    transform: translateY(0);
+  }
 }
 
-.dark .glass-effect {
-  background: rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+@keyframes title-shrink {
+  to {
+    transform: scale(0.62);
+  }
 }
 
-/* Text gradient */
-.text-gradient {
-  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+@keyframes swap-out {
+  to {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
 }
 
-/* Container utilities */
-.container-width {
-  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+@keyframes swap-in {
+  from {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
 
-.section-padding {
-  @apply py-16 md:py-24;
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-/* Surface background */
-.bg-surface {
-  background: hsl(var(--muted) / 0.3);
-}
-
-.bg-surface\/50 {
-  background: hsl(var(--muted) / 0.15);
-}
-
-/* Scrollbar styling */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: hsl(var(--muted));
-}
-
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--primary));
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--primary) / 0.8);
-}
-
-/* Focus styles for accessibility */
-.focus-visible:focus-visible {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 2px;
-}
-
-/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
-
-  .animate-float,
-  .animate-pulse-glow {
-    animation: none;
-  }
-
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .draw-on {
+    stroke-dashoffset: 0;
+  }
+
+  /* Scroll-driven timelines ignore animation-duration: switch them off outright. The header keeps the brand. */
+  .large-title,
+  .header-swap,
+  .header-title {
+    animation: none !important;
   }
 }
