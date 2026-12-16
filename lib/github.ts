@@ -40,6 +40,10 @@ export type GitHubData = {
     type: string
     repo: { name: string; url: string }
     created_at: string
+    /** payload.action: opened, closed, created… */
+    action?: string
+    /** payload.ref_type on create and delete events: repository, branch or tag. */
+    ref?: string
   }[]
 }
 
@@ -101,6 +105,8 @@ const load = unstable_cache(
           type: e.type,
           repo: { name: e.repo?.name, url: `https://github.com/${e.repo?.name}` },
           created_at: e.created_at,
+          action: e.payload?.action ?? undefined,
+          ref: e.payload?.ref_type ?? undefined,
         }))
         .slice(0, 20),
     }

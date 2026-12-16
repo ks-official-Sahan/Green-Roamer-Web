@@ -259,10 +259,20 @@
   }
 
   .stamp:is(:hover, :focus-visible) .duotone img,
+  .mount:hover .duotone img,
   .duotone[data-color="true"] img {
     filter: grayscale(0) contrast(1) brightness(var(--image-dim));
     mix-blend-mode: normal;
     transition: filter var(--dur-slow) var(--ease-out);
+  }
+
+  /* A photograph held on the album page by four paper corners. Photos are not stamps, so no perforations. */
+  .mount-corner {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: hsl(var(--foreground) / 0.86);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
   }
 
   /* Glassine strip: horizontal row of whole stamps, the next one peeking. */

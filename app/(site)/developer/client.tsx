@@ -1,167 +1,224 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { ArrowUpRight, Github, Linkedin, Mail, MessageCircle } from "lucide-react"
+import { useEffect, useState, type CSSProperties } from "react"
+import { ArrowUpRight, Github, Linkedin, Mail, MessageCircle, Star } from "lucide-react"
 import type { GitHubData as GH } from "@/lib/github"
+import { activity } from "@/lib/github-activity"
 
 // sahansachintha.com is down; the .vercel.app address is the live portfolio.
 const PORTFOLIO = "https://sahansachintha.vercel.app"
 const CV = `${PORTFOLIO}/cv`
 const GITHUB = "https://github.com/ks-official-sahan"
+const OWNER = "ks-official-Sahan"
+const SOURCE = "https://github.com/ks-official-Sahan/Green-Roamer-Web"
+const LINKEDIN = "https://www.linkedin.com/in/sahan-sachintha"
 const EMAIL = "mailto:ks.official.sahan@gmail.com"
 const WHATSAPP =
   "https://wa.me/94768701148?text=Hello%20Sahan.%20I%20want%20to%20contact%20you.%20I%20saw%20your%20portfolio%20from%20Green%20Roamer."
+// Fixed, so the portrait still shows when GitHub does not answer.
+const PORTRAIT = "https://avatars.githubusercontent.com/u/109258288?v=4&s=560"
 
 // Fixed locale and zone so server and every visitor render the same date.
 const day = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
 
-const EVENT_LABEL: Record<string, string> = {
-  PushEvent: "Pushed to",
-  CreateEvent: "Created",
-  PullRequestEvent: "Pull request in",
-  IssuesEvent: "Issue in",
-  WatchEvent: "Starred",
-  ForkEvent: "Forked",
-  ReleaseEvent: "Released",
-}
+const external = { target: "_blank", rel: "noopener noreferrer" } as const
 
-const LINK = "underline-offset-4 hover:underline hover:text-primary transition-colors"
+// What the page you are reading is made of. Every line is true of this repository.
+const COLOPHON = [
+  { label: "Framework", value: "Next.js 15 and React 19, rendered on the server" },
+  { label: "Films and figures", value: "YouTube Data API, refreshed every hour" },
+  { label: "Watching", value: "A page and a player for every film, listed in a video sitemap" },
+  { label: "Hill scenes", value: "WebGL2 shaders, written by hand" },
+  { label: "Interface motion", value: "CSS only, and it stands still when you ask for less motion" },
+]
 
 export default function DeveloperClient({ initial }: { initial?: GH }) {
   const [gh, setGh] = useState<GH | undefined>(initial)
-  const [fetchError, setFetchError] = useState(false)
+  const [failed, setFailed] = useState(false)
 
-  // Refresh every minute while the tab is visible; keep the last good data on failure.
+  // GitHub data is cached for an hour, so there is nothing to poll. Retry once only when the server render missed it.
   useEffect(() => {
-    const load = () => {
-      if (document.hidden) return
-      fetch("/api/dev/github")
-        .then((r) => {
-          if (!r.ok) throw new Error(`/api/dev/github ${r.status}`)
-          return r.json()
-        })
-        .then((d: GH) => {
-          if (!d.error) setGh(d)
-          setFetchError(!!d.error)
-        })
-        .catch(() => setFetchError(true))
-    }
-    // The server render failed: retry now instead of waiting a minute.
-    if (!initial?.repos) load()
-    const id = setInterval(load, 60_000)
-    document.addEventListener("visibilitychange", load)
-    return () => {
-      clearInterval(id)
-      document.removeEventListener("visibilitychange", load)
-    }
+    if (initial?.repos) return
+    fetch("/api/dev/github")
+      .then((r) => r.json() as Promise<GH>)
+      .then((d) => (d.error ? setFailed(true) : setGh(d)))
+      .catch(() => setFailed(true))
   }, [initial])
 
-  const error = fetchError || (gh?.error && !gh?.repos)
-  const user = gh?.user
+  const error = failed || (gh?.error && !gh?.repos)
   const work = (gh?.pinned?.length ? gh.pinned : gh?.repos ?? []).slice(0, 6)
-  const events = (gh?.events ?? []).filter((e) => e.repo?.name).slice(0, 8)
+  const lines = activity(gh?.events, OWNER, day)
+  const span = lines.length > 1 && lines[0].day !== lines.at(-1)!.day ? `${lines.at(-1)!.day} to ${lines[0].day}` : lines[0]?.day
 
   const contacts = [
-    { name: "GitHub", href: user?.html_url ?? GITHUB, Icon: Github },
-    { name: "LinkedIn", href: "https://www.linkedin.com/in/sahan-sachintha", Icon: Linkedin },
+    { name: "GitHub", href: gh?.user?.html_url ?? GITHUB, Icon: Github },
+    { name: "LinkedIn", href: LINKEDIN, Icon: Linkedin },
     { name: "Email", href: EMAIL, Icon: Mail },
-    { name: "WhatsApp", href: WHATSAPP, Icon: MessageCircle },
   ]
 
   return (
-    <div>
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 grid gap-12 py-16 md:py-24 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <h1 className="display text-[40px] sm:text-[56px]">Sahan Sachintha</h1>
-          <p className="mt-6 text-lg text-muted-foreground max-w-prose">
-            Full-stack software engineer at Datalake Creative, based in Sri Lanka and available for remote work. I
-            designed and built this site for Green Roamer, and I build web and mobile products, from the first sketch
-            to production.
+    <div className="pb-24">
+      {/* Who, then the one thing to do. */}
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-20 pt-12 sm:px-6 sm:pt-16 md:grid-cols-[1fr_auto] md:gap-16 lg:pt-24">
+        <div className="max-w-2xl">
+          <h1 className="display text-[44px] leading-[1.02] sm:text-7xl">Sahan Sachintha</h1>
+          <p className="mt-3 text-[19px] font-semibold text-primary sm:text-xl">Full-stack software engineer</p>
+          <p className="mt-6 text-[17px] leading-relaxed text-muted-foreground sm:text-lg">
+            I designed and built this site for Green Roamer. I work at Datalake Creative in Sri Lanka, take on remote
+            work, and build web and mobile products from the first sketch to production.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={PORTFOLIO} target="_blank" rel="noopener noreferrer" className="pill pill-primary press">
+            <a href={PORTFOLIO} {...external} className="pill pill-primary press">
               See my portfolio
+              <ArrowUpRight className="size-5" aria-hidden="true" />
             </a>
-            <a href={CV} target="_blank" rel="noopener noreferrer" className="pill pill-quiet press">
+            <a href={CV} {...external} className="pill pill-quiet press">
               Read my CV
             </a>
           </div>
-        </div>
-
-        <ul className="lg:col-span-4 lg:col-start-9 divide-y divide-border/50 border-y border-border/50">
-          {contacts.map(({ name, href, Icon }) => (
-            <li key={name}>
-              <a
-                href={href}
-                target={href.startsWith("mailto:") ? undefined : "_blank"}
-                rel="noopener noreferrer"
-                className="group flex min-h-14 items-center gap-4 transition-colors hover:text-primary"
-              >
-                <Icon className="size-5 shrink-0" aria-hidden />
-                <span className="flex-1">{name}</span>
-                <ArrowUpRight
-                  className="size-4 shrink-0 opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden
-                />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 grid gap-10 border-t border-border/50 py-16 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <h2 className="text-2xl md:text-4xl font-bold">Selected work</h2>
-          <p className="mt-4 text-muted-foreground">
-            {user
-              ? `${user.public_repos} public repositories on GitHub, ${user.followers} followers.`
-              : "Public repositories on GitHub."}
-          </p>
-        </div>
-        <ol className="lg:col-span-7 lg:col-start-6 divide-y divide-border/50">
-          {work.map((r) => (
-            <li key={r.id} className="py-5">
-              <h3 className="text-lg font-semibold">
-                <a className={`inline-flex min-h-11 items-center md:min-h-0 ${LINK}`} href={r.html_url} target="_blank" rel="noopener noreferrer">
-                  {r.name}
+          <ul className="mt-6 flex flex-wrap gap-1" aria-label="Elsewhere">
+            {contacts.map(({ name, href, Icon }) => (
+              <li key={name}>
+                <a href={href} {...(href.startsWith("mailto:") ? {} : external)} className="chip press text-muted-foreground hover:text-foreground">
+                  <Icon className="size-[18px]" aria-hidden="true" />
+                  {name}
                 </a>
-              </h3>
-              {r.description ? <p className="mt-1 text-muted-foreground">{r.description}</p> : null}
-              <p className="mt-1 text-sm text-muted-foreground">
-                {[r.language, `updated ${day(r.updated_at)}`].filter(Boolean).join(" · ")}
-              </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* A portrait held in the album by paper corners: a photograph, so not a stamp. */}
+        <figure className="mount relative mx-auto w-[min(72vw,300px)] rotate-[1.5deg] md:mx-0 md:w-[300px]">
+          <div className="relative">
+          <div
+            className="duotone stamp-lift aspect-[4/5] overflow-hidden rounded-[4px]"
+            style={{ "--ink": "var(--ink-lk)" } as CSSProperties}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- GitHub serves the avatar already sized. */}
+            <img src={PORTRAIT} alt="Sahan Sachintha" width={300} height={375} loading="eager" decoding="async" className="h-full w-full object-cover object-[50%_30%]" />
+          </div>
+            <span aria-hidden="true" className="mount-corner -left-1.5 -top-1.5" />
+            <span aria-hidden="true" className="mount-corner -right-1.5 -top-1.5 rotate-90" />
+            <span aria-hidden="true" className="mount-corner -bottom-1.5 -right-1.5 rotate-180" />
+            <span aria-hidden="true" className="mount-corner -bottom-1.5 -left-1.5 -rotate-90" />
+          </div>
+          <figcaption className="mt-4 text-center text-[13px] text-muted-foreground">Sri Lanka, open to remote work</figcaption>
+        </figure>
+      </section>
+
+      {/* The work, as a ruled index: name first, then what it is, then the facts. */}
+      <section aria-labelledby="work" className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          <h2 id="work" className="display text-[28px] sm:text-4xl">
+            Selected work
+          </h2>
+          <a href={gh?.user?.html_url ?? GITHUB} {...external} className="group inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-primary">
+            {gh?.user ? `All ${gh.user.public_repos} repositories` : "All repositories"}
+            <ArrowUpRight className="size-[18px] transition-transform duration-300 ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
+        </div>
+        <ol className="mt-6 grid border-t border-foreground/15 md:grid-cols-2 md:gap-x-10">
+          {work.map((r) => (
+            <li key={r.id} className="border-b border-foreground/10">
+              <a href={r.html_url} {...external} className="group -mx-3 flex h-full flex-col rounded-2xl px-3 py-5 transition-colors hover:bg-foreground/[0.04]">
+                <span className="flex items-center gap-2">
+                  <span className="min-w-0 break-words text-[19px] font-semibold group-hover:text-primary">{r.name}</span>
+                  <ArrowUpRight className="size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true" />
+                </span>
+                {r.description && <span className="mt-1.5 line-clamp-2 text-[15px] leading-relaxed text-muted-foreground">{r.description}</span>}
+                <span className="tabular mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
+                  {r.language && <span>{r.language}</span>}
+                  {r.stargazers_count > 0 && (
+                    <span className="inline-flex items-center gap-1">
+                      <Star className="size-3.5" aria-hidden="true" />
+                      {r.stargazers_count}
+                      <span className="sr-only">{r.stargazers_count === 1 ? "star" : "stars"}</span>
+                    </span>
+                  )}
+                  <span>Updated {day(r.updated_at)}</span>
+                </span>
+              </a>
             </li>
           ))}
-          {!work.length ? (
-            <li className="py-5 text-muted-foreground">
-              {error ? "GitHub did not answer. Try again shortly." : "No public repositories yet."}
+          {!work.length && (
+            <li className="py-6 text-muted-foreground md:col-span-2">
+              {error ? "GitHub did not answer, so the list is missing for now. It comes back within the hour." : "No public repositories yet."}
             </li>
-          ) : null}
+          )}
         </ol>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 grid gap-10 border-t border-border/50 py-16 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <h2 className="text-2xl md:text-4xl font-bold">Recent activity</h2>
-          <p className="mt-4 text-muted-foreground">Public GitHub events, refreshed every minute.</p>
+      <div className="mx-auto mt-24 grid max-w-6xl gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12">
+        {/* The proof is the page you are on. */}
+        <section aria-labelledby="colophon">
+          <h2 id="colophon" className="display text-[28px] sm:text-4xl">
+            How this site is made
+          </h2>
+          <dl className="mt-6 divide-y divide-foreground/10 border-y border-foreground/15">
+            {COLOPHON.map((c) => (
+              <div key={c.label} className="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                <dt className="text-[15px] font-semibold">{c.label}</dt>
+                <dd className="text-[15px] leading-relaxed text-muted-foreground">{c.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <a href={SOURCE} {...external} className="group mt-4 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-primary">
+            Read the source on GitHub
+            <ArrowUpRight className="size-[18px] transition-transform duration-300 ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
+        </section>
+
+        {/* Recent public work, grouped so a busy day reads as one line. */}
+        <section aria-labelledby="activity">
+          <h2 id="activity" className="display text-[28px] sm:text-4xl">
+            Lately on GitHub
+          </h2>
+          <ol className="mt-6 divide-y divide-foreground/10 border-y border-foreground/15">
+            {lines.map((l, i) => (
+              <li key={l.key} className="flex flex-wrap items-baseline gap-x-2 py-3 text-[15px]">
+                <span className="text-muted-foreground">{l.text}</span>
+                <a href={l.url} {...external} title={l.repo} className="inline-flex min-h-11 items-center break-all font-semibold underline-offset-4 hover:text-primary hover:underline md:min-h-0">
+                  {l.short}
+                </a>
+                {/* Each day is printed once, at the top of its run. */}
+                {l.day !== lines[i - 1]?.day && (
+                  <time dateTime={l.at} className="tabular ml-auto text-[13px] text-muted-foreground">
+                    {l.day}
+                  </time>
+                )}
+              </li>
+            ))}
+            {!lines.length && (
+              <li className="py-4 text-muted-foreground">{error ? "GitHub did not answer. Activity comes back within the hour." : "No public activity lately."}</li>
+            )}
+          </ol>
+          {span && <p className="mt-4 text-[13px] text-muted-foreground">Public events from {span}, refreshed every hour.</p>}
+        </section>
+      </div>
+
+      {/* End on the ask: one way to start, one quieter way. */}
+      <section aria-labelledby="hire" className="mx-auto mt-24 max-w-6xl px-4 sm:px-6">
+        <div className="rounded-[28px] bg-surface p-6 sm:p-10 md:flex md:items-center md:justify-between md:gap-10">
+          <div className="max-w-xl">
+            <h2 id="hire" className="display text-[28px] sm:text-4xl">
+              Have something to build?
+            </h2>
+            <p className="mt-3 text-[17px] leading-relaxed text-muted-foreground">
+              Websites, apps and the systems behind them. Tell me what you have in mind.
+            </p>
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3 md:mt-0 md:shrink-0">
+            <a href={WHATSAPP} {...external} className="pill pill-primary press">
+              <MessageCircle className="size-5" aria-hidden="true" />
+              Message me on WhatsApp
+            </a>
+            <a href={EMAIL} className="pill pill-quiet press">
+              Send an email
+            </a>
+          </div>
         </div>
-        <ol className="lg:col-span-7 lg:col-start-6 divide-y divide-border/50">
-          {events.map((e) => (
-            <li key={e.id} className="flex flex-wrap items-center gap-x-3 py-2">
-              <span className="text-muted-foreground">{EVENT_LABEL[e.type] ?? e.type.replace("Event", "")}</span>
-              <a className={`inline-flex min-h-11 items-center break-all ${LINK}`} href={`https://github.com/${e.repo.name}`} target="_blank" rel="noopener noreferrer">
-                {e.repo.name}
-              </a>
-              <time className="ml-auto text-sm text-muted-foreground" dateTime={e.created_at}>
-                {day(e.created_at)}
-              </time>
-            </li>
-          ))}
-          {!events.length ? (
-            <li className="py-4 text-muted-foreground">{error ? "GitHub did not answer. Try again shortly." : "No recent public activity."}</li>
-          ) : null}
-        </ol>
       </section>
     </div>
   )
