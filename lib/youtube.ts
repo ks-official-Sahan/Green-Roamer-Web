@@ -2,6 +2,8 @@
 // YOUTUBE_API_KEY is set, otherwise (or on any API failure) the saved snapshot
 // in data/green-roamer-data.ts. Only the small Film/Channel shapes reach the client.
 import { cache } from "react"
+import { unstable_cache } from "next/cache"
+import { QuotaError, reserve } from "@/lib/youtube-quota"
 import { greenRoamerData, type VideoData } from "@/data/green-roamer-data"
 import { legendFor, filmFromApi, ytThumb, SHORT_MAX_SECONDS, type ApiVideo, type Film } from "@/lib/film"
 
@@ -66,10 +68,17 @@ function snapshot(): Catalogue {
   }
 }
 
+// channels, playlistItems and videos list calls cost 1 unit each, whatever the parts.
+const UNITS_PER_CALL = 1
+
+// Every call spends from the shared daily budget first (lib/youtube-quota.ts). Not
+// cached per fetch: a cache hit would still be counted, so the whole catalogue is cached below.
 async function yt<T>(path: string, params: Record<string, string>): Promise<T> {
+  await reserve(UNITS_PER_CALL)
   const qs = new URLSearchParams({ ...params, key: process.env.YOUTUBE_API_KEY! })
   const r = await fetch(`https://www.googleapis.com/youtube/v3/${path}?${qs}`, {
-    next: { revalidate: 3600, tags: [YOUTUBE_TAG] },
+    cache: "no-store",
+    signal: AbortSignal.timeout(10_000),
   })
   if (!r.ok) throw new Error(`YouTube ${path} ${r.status}`)
   return r.json() as Promise<T>
@@ -129,13 +138,17 @@ async function live(): Promise<Catalogue> {
   }
 }
 
-// One catalogue per request; the fetches themselves are cached for an hour under YOUTUBE_TAG.
+// At most one live fetch an hour per cache, at most 9 units each. A thrown error is not cached, so the next render retries.
+const cachedLive = unstable_cache(live, ["youtube-live"], { revalidate: 3600, tags: [YOUTUBE_TAG] })
+
+// One catalogue per request.
 export const getCatalogue = cache(async (): Promise<Catalogue> => {
   if (!process.env.YOUTUBE_API_KEY) return snapshot()
   try {
-    return await live()
+    return await cachedLive()
   } catch (err) {
-    console.error("[youtube] live fetch failed, serving the saved snapshot:", err)
+    if (err instanceof QuotaError) console.warn("[youtube] no API call, serving the saved snapshot:", err.message)
+    else console.error("[youtube] live fetch failed, serving the saved snapshot:", err)
     return snapshot()
   }
 })
