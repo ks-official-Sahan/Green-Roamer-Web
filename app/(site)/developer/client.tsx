@@ -33,6 +33,48 @@ const COLOPHON = [
   { label: "Interface motion", value: "CSS only, and it stands still when you ask for less motion" },
 ]
 
+type Weeks = NonNullable<GH["contributions"]>["weeks"]
+const CELL = 11
+const GAP = 3
+const LEVEL = ["opacity-[0.08]", "opacity-30", "opacity-55", "opacity-80", "opacity-100"]
+
+// A year of contributions as GitHub draws it: one column per week, Sunday on top.
+function Calendar({ weeks, total }: { weeks: Weeks; total: number }) {
+  const max = Math.max(1, ...weeks.flat().map((d) => d.count))
+  const level = (n: number) => (n === 0 ? 0 : Math.min(4, Math.ceil((n / max) * 4)))
+  const width = weeks.length * (CELL + GAP) - GAP
+  const height = 7 * (CELL + GAP) - GAP
+  return (
+    // Right-to-left scroll so a narrow screen opens on the newest weeks.
+    <div className="overflow-x-auto [direction:rtl]">
+      <svg
+        role="img"
+        aria-label={`${total.toLocaleString("en-GB")} contributions in the last year, one square per day`}
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        className="[direction:ltr]"
+      >
+        {weeks.map((week, x) =>
+          week.map((d) => (
+            <rect
+              key={d.date}
+              x={x * (CELL + GAP)}
+              y={new Date(`${d.date}T00:00:00Z`).getUTCDay() * (CELL + GAP)}
+              width={CELL}
+              height={CELL}
+              rx={2.5}
+              className={`fill-foreground ${LEVEL[level(d.count)]}`}
+            >
+              <title>{`${d.count} on ${day(d.date)}`}</title>
+            </rect>
+          )),
+        )}
+      </svg>
+    </div>
+  )
+}
+
 export default function DeveloperClient({ initial }: { initial?: GH }) {
   const [gh, setGh] = useState<GH | undefined>(initial)
   const [failed, setFailed] = useState(false)
@@ -149,6 +191,22 @@ export default function DeveloperClient({ initial }: { initial?: GH }) {
           )}
         </ol>
       </section>
+
+      {gh?.contributions && (
+        <section aria-labelledby="year" className="mx-auto mt-24 max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+            <h2 id="year" className="display text-[28px] sm:text-4xl">
+              A year on GitHub
+            </h2>
+            <p className="tabular text-[15px] text-muted-foreground">
+              {gh.contributions.total.toLocaleString("en-GB")} contributions in the last year
+            </p>
+          </div>
+          <div className="mt-6 border-y border-foreground/15 py-6">
+            <Calendar weeks={gh.contributions.weeks} total={gh.contributions.total} />
+          </div>
+        </section>
+      )}
 
       <div className="mx-auto mt-24 grid max-w-6xl gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12">
         {/* The proof is the page you are on. */}

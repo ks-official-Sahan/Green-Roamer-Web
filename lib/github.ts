@@ -1,7 +1,9 @@
-// Public GitHub profile, repositories and events for /developer.
-// Cached so the page HTML carries the repositories for crawlers, and the
-// unauthenticated GitHub limit (60 requests an hour) is not reached.
+// GitHub profile, repositories, events and contribution calendar for /developer.
+// Read from the portfolio's signed feed (lib/github-feed.ts) when its key is set,
+// else from GitHub's public API. Cached so the page HTML carries the repositories
+// for crawlers, and the unauthenticated GitHub limit (60 requests an hour) is not reached.
 import { unstable_cache } from "next/cache"
+import { fetchFeed } from "./github-feed"
 
 const USERNAME = "ks-official-Sahan"
 
@@ -45,6 +47,8 @@ export type GitHubData = {
     /** payload.ref_type on create and delete events: repository, branch or tag. */
     ref?: string
   }[]
+  /** Last year, one array of days per week. Only from the portfolio feed. */
+  contributions?: { total: number; weeks: { date: string; count: number }[][] }
 }
 
 async function gh(path: string) {
@@ -62,6 +66,9 @@ async function gh(path: string) {
 // Throws on failure: unstable_cache does not store a thrown error, so a failed call is retried next request.
 const load = unstable_cache(
   async (): Promise<GitHubData> => {
+    const feed = await fetchFeed(process.env.DEVELOPER_API_KEY, process.env.DEVELOPER_API_SECRET)
+    if (feed) return feed
+
     const [user, repos, events] = await Promise.all([
       gh(`/users/${USERNAME}`),
       gh(`/users/${USERNAME}/repos?per_page=100&sort=updated`),
