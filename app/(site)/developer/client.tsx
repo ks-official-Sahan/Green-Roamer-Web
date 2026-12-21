@@ -16,7 +16,8 @@ const EMAIL = "mailto:ks.official.sahan@gmail.com"
 const WHATSAPP =
   "https://wa.me/94768701148?text=Hello%20Sahan.%20I%20want%20to%20contact%20you.%20I%20saw%20your%20portfolio%20from%20Green%20Roamer."
 // Fixed, so the portrait still shows when GitHub does not answer.
-const PORTRAIT = "https://avatars.githubusercontent.com/u/109258288?v=4&s=560"
+// Same headshot as the portfolio, so every page shows one face.
+const PORTRAIT = "https://sahansachintha.vercel.app/me/sahan-card.jpg"
 
 // Fixed locale and zone so server and every visitor render the same date.
 const day = (iso: string) =>
@@ -111,7 +112,7 @@ export default function DeveloperClient({ initial }: { initial?: GH }) {
             work, and build web and mobile products from the first sketch to production.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={PORTFOLIO} {...external} className="pill pill-primary press">
+            <a href={PORTFOLIO} {...external} rel="me noopener noreferrer" className="pill pill-primary press">
               See my portfolio
               <ArrowUpRight className="size-5" aria-hidden="true" />
             </a>

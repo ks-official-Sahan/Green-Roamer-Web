@@ -46,7 +46,7 @@ export default async function DeveloperPage() {
     jobTitle: "Full-Stack Software Engineer",
     description: DESCRIPTION,
     url: "https://sahansachintha.vercel.app",
-    image: "https://github.com/ks-official-sahan.png",
+    image: "https://sahansachintha.vercel.app/me/sahan-card.jpg",
     knowsAbout: [
       "Next.js",
       "React",
@@ -66,6 +66,7 @@ export default async function DeveloperPage() {
       "https://x.com/SahanSubasingha",
       "https://sahansachintha.com",
       "https://www.sahansachintha.com",
+      "https://sahansac.vercel.app",
       "https://sahansachintha.vercel.app",
     ],
   }
