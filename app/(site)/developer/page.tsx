@@ -6,7 +6,7 @@ import DevClient from "./client"
 // Refresh the server-rendered GitHub data hourly (lib/github.ts caches the API calls).
 export const revalidate = 3600
 
-const TITLE = "Sahan Sachintha – Full-Stack Software Engineer"
+const TITLE = "Green Roamer website developer: Sahan Sachintha"
 const DESCRIPTION =
   "Sahan Sachintha, the full-stack software engineer at Datalake Creative who built the Green Roamer site. Web and mobile products with Next.js, React Native (Expo) and TypeScript. Selected work, GitHub activity and contact."
 
@@ -64,9 +64,6 @@ export default async function DeveloperPage() {
       "https://github.com/ks-official-sahan",
       "https://www.linkedin.com/in/sahan-sachintha",
       "https://x.com/SahanSubasingha",
-      "https://sahansachintha.com",
-      "https://www.sahansachintha.com",
-      "https://sahansac.vercel.app",
       "https://sahansachintha.vercel.app",
     ],
   }

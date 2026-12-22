@@ -8,6 +8,7 @@ import { activity } from "@/lib/github-activity"
 // sahansachintha.com is down; the .vercel.app address is the live portfolio.
 const PORTFOLIO = "https://sahansachintha.vercel.app"
 const CV = `${PORTFOLIO}/cv`
+const CASE_STUDY = `${PORTFOLIO}/works/green-roamer`
 const GITHUB = "https://github.com/ks-official-sahan"
 const OWNER = "ks-official-Sahan"
 const SOURCE = "https://github.com/ks-official-Sahan/Green-Roamer-Web"
@@ -118,6 +119,9 @@ export default function DeveloperClient({ initial }: { initial?: GH }) {
             </a>
             <a href={CV} {...external} className="pill pill-quiet press">
               Read my CV
+            </a>
+            <a href={CASE_STUDY} {...external} className="pill pill-quiet press">
+              Read the case study
             </a>
           </div>
           <ul className="mt-6 flex flex-wrap gap-1" aria-label="Elsewhere">
