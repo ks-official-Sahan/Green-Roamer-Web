@@ -6,7 +6,7 @@ import { Stamp, LegendLine } from "@/components/site/stamp"
 import { COUNTRY_ORDER } from "@/components/site/countries"
 import { Hills } from "@/components/site/hills"
 
-export const revalidate = 3600
+export const revalidate = 21600
 
 export const metadata: Metadata = {
   title: "Places",

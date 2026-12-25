@@ -12,7 +12,7 @@ import { YouTubeMark } from "@/components/site/icons"
 import { COUNTRY_ORDER } from "@/components/site/countries"
 
 // Rebuild hourly; the YouTube fetches share the same hour-long cache.
-export const revalidate = 3600
+export const revalidate = 21600
 
 const LONG_DATE = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Colombo" })
 const postmarkLong = (iso: string) => LONG_DATE.format(new Date(iso))

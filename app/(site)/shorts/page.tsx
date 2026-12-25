@@ -3,7 +3,7 @@ import { getCatalogue } from "@/lib/youtube"
 import { PageTitle } from "@/components/site/section"
 import { FilmAlbum } from "@/components/site/film-album"
 
-export const revalidate = 3600
+export const revalidate = 21600
 
 export const metadata: Metadata = {
   title: "Shorts",

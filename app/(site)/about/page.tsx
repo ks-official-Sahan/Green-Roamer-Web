@@ -5,7 +5,7 @@ import { PageTitle } from "@/components/site/section"
 import { Ledger } from "@/components/site/ledger"
 import { YouTubeMark } from "@/components/site/icons"
 
-export const revalidate = 3600
+export const revalidate = 21600
 
 export const metadata: Metadata = {
   title: "About",

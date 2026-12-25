@@ -119,7 +119,7 @@ const load = unstable_cache(
     }
   },
   ["dev-github"],
-  { revalidate: 3600 },
+  { revalidate: 21600 },
 )
 
 export async function getGitHub(): Promise<GitHubData> {

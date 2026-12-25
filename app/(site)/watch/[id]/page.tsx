@@ -11,7 +11,7 @@ import { LegendLine, Stamp, Strip, watchUrl } from "@/components/site/stamp"
 import { YouTubeMark } from "@/components/site/icons"
 import { COUNTRY_ORDER } from "@/components/site/countries"
 
-export const revalidate = 3600
+export const revalidate = 21600
 
 type Props = { params: Promise<{ id: string }> }
 

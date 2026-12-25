@@ -4,7 +4,7 @@ import { getGitHub } from "@/lib/github"
 import DevClient from "./client"
 
 // Refresh the server-rendered GitHub data hourly (lib/github.ts caches the API calls).
-export const revalidate = 3600
+export const revalidate = 21600
 
 const TITLE = "Green Roamer website developer: Sahan Sachintha"
 const DESCRIPTION =

@@ -81,7 +81,7 @@ export default function DeveloperClient({ initial }: { initial?: GH }) {
   const [gh, setGh] = useState<GH | undefined>(initial)
   const [failed, setFailed] = useState(false)
 
-  // GitHub data is cached for an hour, so there is nothing to poll. Retry once only when the server render missed it.
+  // GitHub data is cached for six hours, so there is nothing to poll. Retry once only when the server render missed it.
   useEffect(() => {
     if (initial?.repos) return
     fetch("/api/dev/github")

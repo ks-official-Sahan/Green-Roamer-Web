@@ -138,8 +138,11 @@ async function live(): Promise<Catalogue> {
   }
 }
 
-// At most one live fetch an hour per cache, at most 9 units each. A thrown error is not cached, so the next render retries.
-const cachedLive = unstable_cache(live, ["youtube-live"], { revalidate: 3600, tags: [YOUTUBE_TAG] })
+// At most one live fetch every six hours per cache, at most 9 units each. A thrown error is not cached, so the next render retries.
+const cachedLive = unstable_cache(live, ["youtube-live"], { revalidate: 21600, tags: [YOUTUBE_TAG] })
+
+// Reading this gives the page being rendered a lifetime of an hour, so a failure is not kept for six.
+const retryInAnHour = unstable_cache(async () => true, ["youtube-retry"], { revalidate: 3600 })
 
 // One catalogue per request.
 export const getCatalogue = cache(async (): Promise<Catalogue> => {
@@ -149,6 +152,7 @@ export const getCatalogue = cache(async (): Promise<Catalogue> => {
   } catch (err) {
     if (err instanceof QuotaError) console.warn("[youtube] no API call, serving the saved snapshot:", err.message)
     else console.error("[youtube] live fetch failed, serving the saved snapshot:", err)
+    await retryInAnHour()
     return snapshot()
   }
 })

@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/site"
 import { getCatalogue } from "@/lib/youtube"
 import { embedUrl, summary } from "@/lib/film"
 
-export const revalidate = 3600
+export const revalidate = 21600
 
 const PUBLIC_PATHS = ["", "/explore", "/videos", "/shorts", "/destinations", "/about", "/feedback", "/support", "/donate", "/contact"]
 
