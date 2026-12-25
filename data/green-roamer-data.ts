@@ -7,9 +7,9 @@ export interface VideoData {
   duration: string;
   thumbnail: string;
   viewCount: string;
-  likeCount: string;
+  likeCount: string | null;
   commentCount: string;
-  tags: string[];
+  tags: string[] | null;
   categoryId: string;
   language: string | null;
   locationHints: string;
