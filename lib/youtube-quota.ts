@@ -4,6 +4,8 @@
 // Redis, a Redis error or a timeout all mean no YouTube call (the site serves its
 // saved snapshot instead), so no instance count, retry or race can overspend.
 
+import { redis } from "./upstash.ts"
+
 /** Under Google's free 10,000 units a day, with headroom. */
 export const DAILY_BUDGET = 9_500
 
@@ -17,23 +19,12 @@ const pacificDay = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Ang
 /** The quota day: Google resets YouTube quota at midnight Pacific time. */
 export const quotaDay = (now: Date) => pacificDay.format(now)
 
-/** Upstash Redis over REST. The key outlives its day, then expires on its own. */
+/** The key outlives its day, then expires on its own. */
 const upstash: Counter = async (key, units) => {
-  const url = process.env.UPSTASH_REDIS_REST_URL
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN
-  if (!url || !token) throw new QuotaError("UPSTASH_REDIS_REST_URL/TOKEN not set, so YouTube calls are off")
-  const res = await fetch(`${url}/pipeline`, {
-    method: "POST",
-    headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-    body: JSON.stringify([
-      ["INCRBY", key, String(units)],
-      ["EXPIRE", key, "172800"],
-    ]),
-    cache: "no-store",
-    signal: AbortSignal.timeout(3000),
-  })
-  if (!res.ok) throw new QuotaError(`quota store ${res.status}`)
-  const [incr] = (await res.json()) as { result?: unknown }[]
+  const [incr] = await redis([
+    ["INCRBY", key, String(units)],
+    ["EXPIRE", key, "172800"],
+  ])
   if (typeof incr?.result !== "number") throw new QuotaError("quota store gave no count")
   return incr.result
 }
